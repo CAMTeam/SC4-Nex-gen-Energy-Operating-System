@@ -1,5 +1,6 @@
 # SC4NEON — Nex-gen Energy Operating System DLL for SimCity 4
 
+[![Build](https://github.com/UlisseWolf/SC4-Nex-gen-Energy-Operating-System/actions/workflows/build.yml/badge.svg?branch=master)](https://github.com/UlisseWolf/SC4-Nex-gen-Energy-Operating-System/actions/workflows/build.yml)
 [![License: LGPL v3](https://img.shields.io/badge/License-LGPL_v3-blue.svg)](LICENSE)
 ![Version](https://img.shields.io/badge/version-0.3.4-informational)
 ![Game](https://img.shields.io/badge/SimCity_4-1.1.641-success)
@@ -24,6 +25,7 @@ can make the game actually deliver only the power that the NEON grid is able to 
 - [Lua API](#lua-api)
 - [Building](#building)
 - [Testing](#testing)
+- [Releases](#releases)
 - [Repository layout](#repository-layout)
 - [Credits](#credits)
 - [License](#license)
@@ -125,6 +127,21 @@ The DLL registers a `neon` table in the advisor scripting context. `lua/neon_dll
 **Visual Studio 2022 or later** with the *Desktop development with C++* workload. The project uses whichever v14x
 toolset is installed, so no retargeting is needed.
 
+The [gzcom-dll](https://github.com/SC4SDK/gzcom-dll) SDK is a git submodule in `vendor/gzcom-dll`, so clone with
+submodules:
+
+```sh
+git clone --recursive -b staging https://github.com/UlisseWolf/SC4-Nex-gen-Energy-Operating-System.git
+```
+
+In a copy cloned without `--recursive`, or to move the SDK to its latest commit, run:
+
+```sh
+git submodule update --init --remote
+```
+
+A ZIP downloaded from GitHub does not contain the submodule: clone the repository instead.
+
 1. Open `SC4NEON.sln`.
 2. Build the only configuration, **Release | x86** (SimCity 4 is a 32-bit game).
 3. The output is `bin\Release\SC4NEON.dll`.
@@ -136,9 +153,10 @@ cmake -S . -B build -A Win32
 cmake --build build --config Release
 ```
 
-All dependencies are vendored:
-- `vendor/gzcom-dll`: headers and the five source files needed;
-- `vendor/sc4-resource-loading-hooks/include`: the public headers.
+Dependencies:
+- `vendor/gzcom-dll`: the [SC4SDK gzcom-dll](https://github.com/SC4SDK/gzcom-dll) as a git submodule (the project
+  compiles its headers and five of its source files);
+- `vendor/sc4-resource-loading-hooks/include`: the public headers, included in the repository.
 
 The C runtime is linked statically, so players do not need the Visual C++ Redistributable.
 
@@ -164,6 +182,46 @@ g++ -std=c++20 tests/model_driver.cpp src/NeonGridModel.cpp -o model_driver
 - **Tidal and microwave plants** are counted through their NEON groups.
 - **Ratings** come from the patched exemplars rather than the hard-coded tables.
 
+## Releases
+
+The workflows in `.github/workflows` run only for the `master` branch:
+
+- `build.yml` builds `SC4NEON.dll` with CMake (Release | x86) on Windows and runs `tests/rules_test.cpp` and
+  `tests/enforcement_test.cpp` on Linux, on every push to `master` and every pull request into `master`. The DLL is
+  kept as a workflow artifact. Work on `staging` is built when it is merged or proposed into `master`.
+- `release.yml` runs for a `vMAJOR.MINOR.PATCH` tag (or `v0.3.4-rc.1` for a prerelease). It refuses tags on commits
+  that are not in `master` and tags that do not match `NEON_DLL_VERSION_STR` in `src/version.h`. Then the reusable
+  workflow of [sc4-dll-actions](https://github.com/memo33/sc4-dll-actions) builds `SC4NEON-<tag>-win32.zip`
+  (`SC4NEON.dll`, this README, the licenses and `SHA256SUMS.txt`), attests the zip and the DLL, and leaves them in a
+  draft release.
+
+To release, bump `src/version.h`, merge `staging` into `master`, then tag the merge commit and push the tag:
+
+```sh
+git checkout master && git merge staging && git push origin master
+git tag v0.3.4 && git push origin v0.3.4
+```
+
+Anyone can check a download:
+
+```sh
+gh attestation verify SC4NEON-v0.3.4-win32.zip --repo UlisseWolf/SC4-Nex-gen-Energy-Operating-System \
+  --deny-self-hosted-runners --signer-repo memo33/sc4-dll-actions \
+  --signer-digest c7aa3d2d748a9bd52a573a79f1f6ba78dde6f25f
+```
+
+Publishing the draft starts `sc4pac.yml`, which updates the package in an
+[sc4pac](https://memo33.github.io/sc4pac/) channel with
+[sc4pac-release-action](https://github.com/caspervg/sc4pac-release-action). It skips prereleases and is off until:
+
+1. a fork of the channel exists (default `sebamarynissen/simtropolis-channel`),
+2. the environment `sc4pac` (tags `v*` only) has the secret `SC4PAC_FORK_TOKEN`, a fine-grained token with
+   *Contents: Read and write* on that fork,
+3. the repository variable `SC4PAC_ASSET_ID` names the release zip's asset in the channel (`SC4PAC_CHANNEL` for
+   another channel).
+
+Dependabot proposes updates of the actions to `master` once a month.
+
 ## Repository layout
 
 ```
@@ -171,7 +229,7 @@ src/        DLL sources (director, grid model, rules, enforcement, Lua bindings,
 lua/        NEON_LUA (reference), NEON_LUA_DLL_ONLY (shipped) and the DLL bridge
 tests/      Lua/C++ comparison tests and unit tests
 tools/      exemplar audit, script generators and mod-maintenance scripts
-vendor/     gzcom-dll and sc4-resource-loading-hooks headers
+vendor/     gzcom-dll (git submodule) and sc4-resource-loading-hooks headers
 docs/       detailed notes (README.it.md: full Italian documentation and changelog)
 ```
 
@@ -181,9 +239,12 @@ The complete changelog and the open design questions are in [`docs/README.it.md`
 
 - **Ulisse Wolf**: NEON and the Colossus Addon Mod.
 - **RobertaME**: AMPS, the power system NEON is derived from.
-- **nsgomez**: [gzcom-dll](https://github.com/nsgomez/gzcom-dll), the GZCOM headers for SimCity 4 DLL plugins.
+- **SC4SDK contributors**: [gzcom-dll](https://github.com/SC4SDK/gzcom-dll), the GZCOM headers for SimCity 4 DLL
+  plugins, from the original SDK by [nsgomez](https://github.com/nsgomez/gzcom-dll).
 - **null 45 (0xC0000054)**: [sc4-resource-loading-hooks](https://github.com/0xC0000054/sc4-resource-loading-hooks)
   and [sc4-lua-extensions](https://github.com/0xC0000054/sc4-lua-extensions).
+- **caspervg**: the GitHub workflows of [sc4-seamless-region](https://github.com/caspervg/sc4-seamless-region);
+  **memo33**: the attested release build of [sc4-dll-actions](https://github.com/memo33/sc4-dll-actions).
 
 ## License
 
@@ -191,7 +252,7 @@ This project is licensed under the **GNU Lesser General Public License v3.0**. S
 LGPL-3.0 supplements the [GNU General Public License v3.0](https://www.gnu.org/licenses/gpl-3.0.html).
 
 Third-party code keeps its own license:
-- `vendor/gzcom-dll`: LGPL 2.1;
+- `vendor/gzcom-dll` (git submodule): LGPL 2.1;
 - `vendor/sc4-resource-loading-hooks`: MIT.
 
 SimCity 4 is a trademark of Electronic Arts Inc. This project is not affiliated with or endorsed by Electronic Arts.

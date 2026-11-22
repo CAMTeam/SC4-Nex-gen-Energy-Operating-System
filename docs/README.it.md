@@ -56,7 +56,7 @@ Il progetto usa il set di strumenti C++ della versione di Visual Studio installa
 
 In alternativa c'è `CMakeLists.txt`: `cmake -S . -B build -A Win32` e poi `cmake --build build --config Release` (il risultato va in `build/Release`).
 
-Tutto il necessario è nella cartella: gli header e i 5 file .cpp di gzcom-dll che servono sono in `vendor/gzcom-dll` (LGPL 2.1, commit in `vendor/gzcom-dll/SOURCE.txt`), gli header pubblici di sc4-resource-loading-hooks (MIT) in `vendor/sc4-resource-loading-hooks/include`. Se la DLL viene distribuita, valgono gli obblighi della LGPL di gzcom-dll (come per le DLL di null45).
+Tutto il necessario è nella cartella: il gzcom-dll di [SC4SDK](https://github.com/SC4SDK/gzcom-dll) è un submodule git in `vendor/gzcom-dll` (LGPL 2.1; clonare con `git clone --recursive` oppure eseguire `git submodule update --init --remote`, che lo porta anche all'ultimo commit), gli header pubblici di sc4-resource-loading-hooks (MIT) in `vendor/sc4-resource-loading-hooks/include`. Se la DLL viene distribuita, valgono gli obblighi della LGPL di gzcom-dll (come per le DLL di null45).
 
 ## Prove fatte (fuori dal gioco)
 
