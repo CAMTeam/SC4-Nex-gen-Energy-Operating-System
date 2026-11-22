@@ -16,7 +16,7 @@ if(NOT EXISTS ${GZCOM}/include/cRZCOMDllDirector.h)
   message(FATAL_ERROR "Missing vendor/gzcom-dll: run git submodule update --init --remote")
 endif()
 
-add_library(SC4NEON SHARED
+set(SC4NEON_SOURCES
   src/NeonDllDirector.cpp
   src/NeonEnforcement.cpp
   src/NeonEnforcementPatch.cpp
@@ -24,18 +24,24 @@ add_library(SC4NEON SHARED
   src/NeonLog.cpp
   src/NeonLua.cpp
   src/NeonRules.cpp
+)
+set(GZCOM_SOURCES
   ${GZCOM}/src/cRZBaseString.cpp
   ${GZCOM}/src/cRZBaseVariant.cpp
   ${GZCOM}/src/cRZCOMDllDirector.cpp
   ${GZCOM}/src/SCLuaUtil.cpp
   ${GZCOM}/src/SCPropertyUtil.cpp
 )
+add_library(SC4NEON SHARED ${SC4NEON_SOURCES} ${GZCOM_SOURCES})
 target_include_directories(SC4NEON PRIVATE
   src
   ${GZCOM}/include
   ${CMAKE_SOURCE_DIR}/vendor/sc4-resource-loading-hooks/include)
 target_compile_definitions(SC4NEON PRIVATE WIN32 _WINDOWS _USRDLL NOMINMAX)
-target_compile_options(SC4NEON PRIVATE /W4 /permissive- /utf-8)
+target_compile_options(SC4NEON PRIVATE /permissive- /utf-8)
+# All warnings for SC4NEON's own code; none for the gzcom-dll submodule, which is not changed here.
+set_source_files_properties(${SC4NEON_SOURCES} PROPERTIES COMPILE_OPTIONS $<$<CXX_COMPILER_ID:MSVC>:/W4>)
+set_source_files_properties(${GZCOM_SOURCES} PROPERTIES COMPILE_OPTIONS $<$<CXX_COMPILER_ID:MSVC>:/W0>)
 # Static runtime: players do not need to install the Visual C++ redistributable.
 set_property(TARGET SC4NEON PROPERTY MSVC_RUNTIME_LIBRARY "MultiThreaded")
 

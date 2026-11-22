@@ -1,7 +1,7 @@
 # SC4NEON — Nex-gen Energy Operating System DLL for SimCity 4
 
 [![Build](https://github.com/UlisseWolf/SC4-Nex-gen-Energy-Operating-System/actions/workflows/build.yml/badge.svg?branch=master)](https://github.com/UlisseWolf/SC4-Nex-gen-Energy-Operating-System/actions/workflows/build.yml)
-[![License: LGPL v3](https://img.shields.io/badge/License-LGPL_v3-blue.svg)](LICENSE)
+[![License: LGPL v2.1](https://img.shields.io/badge/License-LGPL_v2.1-blue.svg)](LICENSE)
 ![Version](https://img.shields.io/badge/version-0.3.4-informational)
 ![Game](https://img.shields.io/badge/SimCity_4-1.1.641-success)
 ![Platform](https://img.shields.io/badge/platform-Windows_x86-lightgrey)
@@ -248,8 +248,7 @@ The complete changelog and the open design questions are in [`docs/README.it.md`
 
 ## License
 
-This project is licensed under the **GNU Lesser General Public License v3.0**. See [`LICENSE`](LICENSE). The
-LGPL-3.0 supplements the [GNU General Public License v3.0](https://www.gnu.org/licenses/gpl-3.0.html).
+This project is licensed under the **GNU Lesser General Public License, version 2.1**. See [`LICENSE`](LICENSE).
 
 Third-party code keeps its own license:
 - `vendor/gzcom-dll` (git submodule): LGPL 2.1;
