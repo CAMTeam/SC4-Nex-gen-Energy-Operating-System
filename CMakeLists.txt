@@ -13,7 +13,7 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(GZCOM ${CMAKE_SOURCE_DIR}/vendor/gzcom-dll/gzcom-dll)
 if(NOT EXISTS ${GZCOM}/include/cRZCOMDllDirector.h)
-  message(FATAL_ERROR "Missing vendor/gzcom-dll (it ships with the project)")
+  message(FATAL_ERROR "Missing vendor/gzcom-dll: run git submodule update --init --remote")
 endif()
 
 add_library(SC4NEON SHARED
