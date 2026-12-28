@@ -112,8 +112,9 @@ Work from the repository root. Read this whole file before your first change.
   left to it: for example, NEON's Lua defines `create_reward_utilities` only if
   SC4SIM (the [System Integration Module](https://github.com/CAMTeam/SC4-System-Integration-Module))
   has not. SC4ResourceLoadingHooks is optional: without it the DLL must still work.
-- **Without the DLL, NEON's Lua must not raise errors**: it returns 0 and keeps
-  the rewards locked (`tests/dll_only_test.py` checks it).
+- **Without the DLL, NEON's Lua must not raise errors**: in the script that
+  ships, the grid values are 0 and only the rewards that do not depend on the grid
+  stay available (`tests/dll_only_test.py`, checked by `tests.yml`).
 - **Never edit a `.dat` by hand and never commit one** (nor any other SC4
   package file: `.SC4Lot`, `.SC4Desc`, `.SC4Model`). Data files are changed by
   the scripts in `tools/`: change the script or its inputs (section 5). The one
@@ -211,7 +212,9 @@ For data, fidelity means **every value is right and has a reason**.
   elsewhere: to change a `.dat`, change the script or its inputs, run it, and
   commit only the script and inputs.
 - Generation must be **reproducible**: the same inputs give the same file.
-  Write the exact command in the script's docstring, as the existing ones do.
+  Write the exact command in the script's docstring. For the `.inc` files it is
+  `python tools/gen_legacy_groups.py lua/NEON_LUA.txt src/NeonLegacyGroups.inc`
+  (it also writes `NeonLegacyValues.inc`: keep the output name).
 - Lua scripts live in `lua/`. `NEON_LUA.txt` is the reference (with the original
   Lua model), `NEON_LUA_DLL_ONLY.txt` is generated from it and is the one that
   ships, `neon_dll_bridge.lua` is the bridge to the DLL. Keep the Lua package
@@ -267,7 +270,8 @@ file's comment or in the PR). "Looked reasonable" is not a reason.
 - **Round trip:** read the generated `.dat` back and confirm every entry and
   value is what the inputs say.
 - **NEON's own checks:** run `tools/neon_audit.py` on the changed `.dat` files and
-  `tools/mod/verify.py` on the mod folder, and report the result.
+  `tools/mod/verify.py` on the mod folder, and report the result. `verify.py`
+  writes to `ltext/` in the current folder: create it first, and do not commit it.
 - **Consistency:** no maximum below its minimum, no value off by a factor of
   10 against its neighbours, stage and capacity tables that grow when they
   should. (Errors of exactly these kinds were found in the CAM RCI
@@ -357,8 +361,8 @@ Follow what the repository already does:
 - **Settings in `SC4NEON.ini`**: every feature that changes the game has its own
   section that can switch it off, and comments that explain each key in plain
   words. The DLL writes the file with its defaults when it is missing
-  (`NeonEnforcement::LoadSettings`): keep that text, the defaults in the code and
-  the example in `README.md` identical.
+  (`NeonEnforcement::LoadSettings`): keep the keys and default values
+  identical in that text, in the code and in the example in `README.md`.
 - Code a human would not understand without asking an AI is not acceptable,
   however well it works.
 
@@ -425,7 +429,7 @@ When a change adds or alters a feature, update in the same PR:
 | `src/*.h` header comments | how each component works and which game code it touches |
 | `src/NeonIds.h` | property IDs, message IDs and occupant groups |
 | `lua/` | NEON's Lua: reference, shipped version and bridge |
-| `tests/` | comparison tests and unit tests; the commands are in `README.md`, section *Testing* |
+| `tests/` | comparison tests and unit tests; the commands are in `docs/README.it.md`, section *Prove fatte*, and in `.github/workflows/tests.yml` |
 | `tools/*.py`, `tools/mod/*.py` docstrings | exemplar audit, generators and mod-maintenance scripts, with the commands |
 | [Colossus_Addon_Mod](https://github.com/UlisseWolf/Colossus_Addon_Mod) | the mod: NEON's `.dat` files |
 | [SC4-System-Integration-Module](https://github.com/CAMTeam/SC4-System-Integration-Module) | the sister DLL (SC4SIM) and its reverse-engineering notes |

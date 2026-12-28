@@ -184,8 +184,8 @@ g++ -std=c++20 tests/model_driver.cpp src/NeonGridModel.cpp -o model_driver
 
 ## Releases
 
-Work goes into `staging`, the default branch; `master` only receives `staging` for releases. The workflows in
-`.github/workflows`:
+Work goes into `staging`, the default branch; `master` only receives `staging` for releases, and Dependabot's
+updates of the actions. The workflows in `.github/workflows`:
 
 - `build.yml` builds `SC4NEON.dll` with CMake (Release | x86) on every push to `staging` or `master` and every pull
   request into them, and keeps it as a workflow artifact.

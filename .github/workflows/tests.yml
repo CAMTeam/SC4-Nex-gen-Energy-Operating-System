@@ -42,6 +42,8 @@ jobs:
           grep -q '^cities: 300, failing: 0,' out.txt
 
       - name: Lua bridge, with and without the DLL
+        # The original Lua is not in the repository, so NEON_LUA.txt is compared with itself: the no-dll half only
+        # shows that the fallback runs; the dll half compares the bridge and the C++ model with that fallback.
         run: |
           "$RUNNER_TEMP/venv/bin/python" tests/bridge_test.py lua/NEON_LUA.txt lua/NEON_LUA.txt ./model_driver | tee out.txt
           grep -q '^no-dll : 40 cities, failing 0$' out.txt
@@ -51,8 +53,10 @@ jobs:
         run: |
           "$RUNNER_TEMP/venv/bin/python" tests/dll_only_test.py lua/NEON_LUA.txt lua/NEON_LUA.txt lua/NEON_LUA_DLL_ONLY.txt ./model_driver | tee out.txt
           grep -q '^dll : 100 cities, failing 0$' out.txt
-          grep -q '^dll : [0-9]* reward conditions, 0 errors,' out.txt
-          grep -q '^no-dll : [0-9]* reward conditions, 0 errors,' out.txt
+          grep -q '^dll : 69 reward conditions, 0 errors,' out.txt
+          # Without the DLL: every grid value is 0, the advisor warns, and only one reward stays available.
+          grep -qF "no-dll: returns {'T': 0, 'D': 0, 'X': 0, 'I': 0, 'B': 0, 'P': 0} | warning trigger True" out.txt
+          grep -q '^no-dll : 69 reward conditions, 0 errors, 1 available$' out.txt
 
   unit-tests:
     # The C++ unit tests of tests/ (exemplar rules, enforcement calculation).
