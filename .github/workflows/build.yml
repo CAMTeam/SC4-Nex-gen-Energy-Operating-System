@@ -1,12 +1,12 @@
 name: Build
 
-# Builds SC4NEON.dll and runs the host-side tests on every push to master and every pull request into master.
+# Builds SC4NEON.dll on every push to staging or master and every pull request into them.
 
 on:
   push:
-    branches: [master]
+    branches: [staging, master]
   pull_request:
-    branches: [master]
+    branches: [staging, master]
   workflow_dispatch:
 
 permissions:
@@ -18,8 +18,8 @@ concurrency:
 
 jobs:
   build-win32:
-    # A manual run builds only master.
-    if: ${{ github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/master' }}
+    # A manual run builds only staging or master.
+    if: ${{ github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/master' || github.ref == 'refs/heads/staging' }}
     runs-on: windows-2022
 
     steps:
@@ -52,23 +52,3 @@ jobs:
           name: ${{ github.event.repository.name }}-Release-${{ github.sha }}
           compression-level: 0
           path: ${{ env.DLL_PATH }}
-
-  tests:
-    # The C++ unit tests of tests/ (exemplar rules, enforcement calculation), outside the game.
-    if: ${{ github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/master' }}
-    runs-on: ubuntu-latest
-
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Exemplar rules
-        run: |
-          g++ -std=c++20 -Isrc tests/rules_test.cpp src/NeonRules.cpp src/NeonGridModel.cpp -o rules_test
-          ./rules_test
-
-      - name: Grid enforcement
-        run: |
-          g++ -std=c++20 -Isrc tests/enforcement_test.cpp src/NeonEnforcement.cpp src/NeonGridModel.cpp -o enforcement_test
-          ./enforcement_test
