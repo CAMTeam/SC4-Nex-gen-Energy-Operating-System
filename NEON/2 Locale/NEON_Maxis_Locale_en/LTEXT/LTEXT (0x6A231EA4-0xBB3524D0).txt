@@ -1,0 +1,5 @@
+17 MW Waste to Energy Plant is not available.
+Requirements:
+    - Unused Transmission Capacity: #kva_rating.ID_BB3500D0# kVA
+----------------------------------------------------------
+    - #run_grid_balance_variables ("T")# kVA Transmission Capacity Available

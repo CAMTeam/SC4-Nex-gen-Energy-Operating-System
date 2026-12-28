@@ -1,0 +1,1 @@
+#grid_logic_var.LARGE_FISSION_COUNT + grid_logic_var.SMALL_FISSION_COUNT#

@@ -1,0 +1,1 @@
+Don't kid yourself -- if you want to wield power, you've got to supply it, and the time is now. It's true you can't buy power plants at the dollar store, but quality Base Load doesn't come cheap. Go <a href="#link_id#game.tool_plop_building(building_tool_types.NUKE_POWER)">Nuclear</a> if you've got the beans in your account, but plant some power, now.

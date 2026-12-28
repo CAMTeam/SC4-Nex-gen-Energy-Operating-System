@@ -1,0 +1,1 @@
+Mayor, you've got screaming Sims pounding on your door, clamoring for power for their blenders and their bagel-toasters. But they won't be pounding long. They'll ditch this <a href="#link_id#game.window_map(map_window_types.POWER)">unpowered place</a> pronto if you don't <a href="#link_id#game.tool_plop_building(hex2dec('65FC4DF7'))">build another power plant</a>, posthaste.

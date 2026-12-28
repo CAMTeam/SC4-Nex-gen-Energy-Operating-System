@@ -1,0 +1,13 @@
+Monthly Cost:    #m:ea54d286#
+
+Power Generated: #d:27812852# MWh/month
+
+For use in areas such as logging camps and isolated locales, these are meant to be placed as needed until more permanent (and cheaper) options are available.
+Created by Pegasus
+
+50 years - Size: 1x2 - Bulldoze: #m:099AFACD#
+Provides 2 § and 1 §§ Jobs
+Garbage: 3 -- Water: #d:C8ED2D84#
+Average Cost/GWh: §420.33
+
+Plant Type: Peak Generator

@@ -1,0 +1,13 @@
+Monthly Cost:    #m:ea54d286#
+
+Power Generated: #d:27812852# MWh/month
+
+A step up from smaller generators, these units can put out more power and operate more cost efficiently, but begin to make noticeable pollution.
+Created by Simmer2
+
+50 years - Size: 1x2 - Bulldoze: #m:099AFACD#
+Provides 2 § and 1 §§ Jobs
+Garbage: 1 -- Water: 0
+Average Cost/GWh: §448.09
+
+Plant Type: Peak Generator

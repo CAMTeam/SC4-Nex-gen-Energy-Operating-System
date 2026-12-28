@@ -1,0 +1,1 @@
+#grid_logic_var.B_PERCENT*100#%

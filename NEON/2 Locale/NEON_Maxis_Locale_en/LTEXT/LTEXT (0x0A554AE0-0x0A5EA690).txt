@@ -1,0 +1,16 @@
+The 3rd most polluting power source available, it burns garbage instead of fuel, but its cost per megawatt is higher than any other Base Load plant.
+
+Created by Maxis Corporation
+
+Monthly Cost:    #m:ea54d286#
+Power Generated: #d:27812852# MWh/month
+Transmission Capacity Used: #d:E652E51F# kVA
+Provides 28 §, 15 §§, and 5 §§§ Jobs
+Bulldoze: #m:099AFACD#
+Garbage: -50,000
+Water: #d:C8ED2D84#
+80 years
+Average Cost/GWh: §558.42
+
+Plant Type: Large Base Load
+Size: 4x4

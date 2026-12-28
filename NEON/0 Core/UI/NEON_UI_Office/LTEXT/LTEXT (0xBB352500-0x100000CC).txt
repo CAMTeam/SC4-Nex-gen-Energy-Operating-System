@@ -1,0 +1,2 @@
+Total power from Base Load sources in MWh per month that is above Maximum Load and therefore wasted potential
+

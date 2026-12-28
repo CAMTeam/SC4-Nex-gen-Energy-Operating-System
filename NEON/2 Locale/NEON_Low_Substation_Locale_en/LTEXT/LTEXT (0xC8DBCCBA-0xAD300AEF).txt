@@ -1,0 +1,10 @@
+Monthly Cost:    #m:ea54d286#
+
+Typically used for low-density Commercial Services, these larger transformers should be kept 15 tiles away from residential neighborhoods as the humming makes Sims nervous.
+Created by Kloudkicker
+
+Lot Size: 1x1 -- Bulldoze: #m:099AFACD#
+Provides no Jobs
+Garbage: 0 -- Water: #d:C8ED2D84#
+
+Transformer

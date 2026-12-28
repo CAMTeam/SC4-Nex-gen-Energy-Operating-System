@@ -1,0 +1,16 @@
+The largest Natural Gas power plant available without needing Transmission Stations, their expense is usually worth the reduction in pollution, especially when trying to attract high-tech industry.
+
+Created by Maxis Corporation
+
+Monthly Cost:    #m:ea54d286#
+Power Generated: #d:27812852# MWh/month
+Distribution Capacity Used: #d:E652E51F# kVA
+Provides 28 §, 15 §§, and 5 §§§ Jobs
+Garbage: 20
+Water: #d:C8ED2D84#
+75 years
+Bulldoze: #m:099AFACD#
+Average Cost/GWh: §647.07
+
+Plant Type: Small Peak Load
+Size: 4x4

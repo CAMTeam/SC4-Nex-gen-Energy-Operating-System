@@ -1,0 +1,5 @@
+2.5 MW Coal Power Plant is not available.
+Requirements:
+    - Unused Distribution Capacity: #kva_rating.ID_BB3501C0# kVA
+----------------------------------------------------------
+    - #run_grid_balance_variables ("D")# kVA Distribution Capacity Available

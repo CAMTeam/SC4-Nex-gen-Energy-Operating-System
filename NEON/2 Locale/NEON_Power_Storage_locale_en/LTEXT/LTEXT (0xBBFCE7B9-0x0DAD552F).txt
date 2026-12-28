@@ -1,0 +1,11 @@
+Monthly Cost:    #m:ea54d286#
+
+An array of lithium ion batteries that stores large amounts of energy when available for use later on demand. Converts 30 MWh of Intermediate or Base power to Peak power.
+Created by Simmer2
+
+20 years -- Size: 2x1 -- Bulldoze: #m:099AFACD#
+Provides no Jobs
+Garbage: 0 -- Water: #d:C8ED2D84#
+Power Used: #d:27812854#
+
+Power Storage Electrical Feature

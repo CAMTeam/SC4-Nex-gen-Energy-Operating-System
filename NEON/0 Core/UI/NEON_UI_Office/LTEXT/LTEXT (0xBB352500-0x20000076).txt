@@ -1,0 +1,1 @@
+#grid_logic_var.SMALL_POWER_COUNT#

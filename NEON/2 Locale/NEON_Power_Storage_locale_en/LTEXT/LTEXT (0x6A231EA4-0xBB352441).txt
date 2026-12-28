@@ -1,0 +1,7 @@
+3.7 MWh Tesla Powerpack is not available.
+Requirements:
+    - City high-tech industry population: #unlock_variables.TESLA_SM_IHT_POP#
+    - Total Int. and Base power generated: #unlock_variables.TESLA_SM_I_B_ENERGY_GEN# MWh
+----------------------------------------------------------
+    - #game.g_city_iht_population# Current high-tech industry population
+    - #run_grid_balance_variables ("I")+grid_logic_var.GEN_B_POWER# MWh Int. + Base power generated

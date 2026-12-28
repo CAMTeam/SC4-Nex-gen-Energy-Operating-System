@@ -1,0 +1,10 @@
+Monthly Cost:    #m:ea54d286#
+
+The smallest substation, these facilities are the backbone of the power grid. They convert transmission voltage to distribution voltage, as well as taking power directly from smaller plants and regulating it for distribution. All Distribution Substations have a negative effect on Residential and high-tech Industrial land values. Distribution Substations allow you to build Transmission Substations and Small Power Plants, but require an equal rating of Transformers to be built before construction can begin.
+Created by Simmer2
+
+Lot Size: 1x1 -- Bulldoze: #m:099AFACD#
+Provides 1 §§ Job
+Garbage: 1 -- Water: #d:C8ED2D84#
+
+Distribution Substation

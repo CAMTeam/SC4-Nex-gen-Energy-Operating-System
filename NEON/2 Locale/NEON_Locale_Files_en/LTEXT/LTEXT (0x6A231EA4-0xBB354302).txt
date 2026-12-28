@@ -1,0 +1,6 @@
+NEON is cutting #math.floor(grid_logic_var.NEON_BLACKOUT_POWER)# MWh of power: your grid can only deliver #math.floor(grid_logic_var.NEON_DELIVERABLE_POWER)# MWh of what the city needs, so some blocks are left without power.
+
+Load balance: Base, Intermediate and Peak plants can serve #math.floor(grid_logic_var.NEON_LOADBALANCE_POWER)# MWh. Base plants cannot follow the demand: build Peak plants if the Peak shortfall is high.
+Infrastructure: transmission stations, distribution substations and transformers can carry #math.floor(grid_logic_var.NEON_INFRASTRUCTURE_POWER)# MWh.
+
+The Power Company office shows the details.

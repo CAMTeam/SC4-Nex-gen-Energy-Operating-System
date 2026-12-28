@@ -1,0 +1,3 @@
+NEON needs its substation dependencies, and some are not installed: transformers, distribution substations or transmission stations (#grid_logic_var.NEON_MISSING_DEPENDENCIES# of 3 kinds missing). Without them the power of your plants cannot reach the buildings.
+
+Install the substation packs listed in the NEON readme (SM2, PEG, DK1 and Homefryes substations) and restart the game. SC4NEON.log lists what was found.

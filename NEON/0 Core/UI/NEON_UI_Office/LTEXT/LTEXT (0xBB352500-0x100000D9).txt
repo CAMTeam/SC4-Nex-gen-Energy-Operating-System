@@ -1,0 +1,2 @@
+The minimum Demanded Load plus Exported Power the city MUST use from Peak sources in MWh per month
+

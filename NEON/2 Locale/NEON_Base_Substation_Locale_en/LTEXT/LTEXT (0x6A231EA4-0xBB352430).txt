@@ -1,0 +1,5 @@
+500 kVA Distribution Substation is not available.
+Requirements:
+    - Unused Transformer Capacity: #kva_rating.ID_BB350030# kVA
+----------------------------------------------------------
+    - #run_grid_balance_variables ("X")# kVA Transformer Capacity Available

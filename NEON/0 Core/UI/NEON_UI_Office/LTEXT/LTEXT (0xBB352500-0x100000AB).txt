@@ -1,0 +1,2 @@
+Percent of consumed power that is imported
+

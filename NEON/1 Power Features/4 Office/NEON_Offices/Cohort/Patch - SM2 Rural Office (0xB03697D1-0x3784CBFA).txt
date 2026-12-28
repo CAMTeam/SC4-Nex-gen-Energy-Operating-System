@@ -1,0 +1,9 @@
+CQZT1###
+ParentCohort=Key:{0x00000000,0x00000000,0x00000000}
+PropCount=0x00000006
+0x00000020:{"Exemplar Name"}=String:1:{"Patch AMPS: SM2 Rural Office"}
+0x0062E78A:{"Exemplar Patch Targets"}=Uint32:2:{0xBBFCE7B9,0x5DD19A13}
+0x2A499F85:{"Query exemplar GUID"}=Uint32:0:{0xBB353200}
+0xAA1DD396:{"OccupantGroups"}=Uint32:2:{0x0000150A,0xBB350200}
+0xAA1DD399:{"Building Submenus"}=Uint32:0:{0xAA404D71}
+0xEA2E078B:{"City Exclusion Group"}=Uint32:0:{0xBB350200}

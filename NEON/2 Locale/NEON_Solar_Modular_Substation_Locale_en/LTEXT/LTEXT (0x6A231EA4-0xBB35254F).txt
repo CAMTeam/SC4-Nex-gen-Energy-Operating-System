@@ -1,0 +1,5 @@
+410 kW Inverter is not available.
+Requirements:
+    - Need 1 Step-up Transformer per 8 Inverters
+----------------------------------------------------------
+    - #grid_logic_var.STEPUP_TRANSFORMERS# Step-up Trans. allows #(grid_logic_var.STEPUP_TRANSFORMERS*8)+8# Inverters (#sc4game.automata.get_source_building_count(hex2dec("BB35014F"))# built)

@@ -1,0 +1,1 @@
+#(game.trend_value(game_trends.G_POWER_PRODUCED,0) + game.trend_value(game_trends.G_POWER_IMPORTED,0)) - (grid_logic_var.UNUSED_I_POWER + grid_logic_var.UNUSED_B_POWER + game.trend_value(game_trends.G_POWER_EXPORTED,0))# MWh

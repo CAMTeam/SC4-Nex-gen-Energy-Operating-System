@@ -1,0 +1,14 @@
+Monthly Cost:    #m:ea54d286#
+
+Power Generated: #d:27812852# MWh/month
+Distribution Capacity Used: #d:E652E51F# kVA
+
+Cheaper to construct compared to their modular counterparts, these standardized facilities make access to solar energy more practical.
+Created by Simmer2
+
+30+ years - Size: 5x5 - Bulldoze: #m:099AFACD#
+Provides 1 §, 3 §§, and 2 §§§ Jobs
+Garbage: 5 -- Water: #d:C8ED2D84#
+Average Cost/GWh: §602.95
+
+Plant Type: Small Intermediate

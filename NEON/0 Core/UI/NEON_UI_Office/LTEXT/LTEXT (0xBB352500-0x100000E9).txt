@@ -1,0 +1,2 @@
+Amount of distribution substation capacity in the city that is unusable due to insufficient transformer capacity in kilovolt-amps
+

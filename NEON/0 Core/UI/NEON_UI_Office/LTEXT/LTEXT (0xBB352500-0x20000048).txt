@@ -1,0 +1,1 @@
+#grid_logic_var.LARGE_FUSION_COUNT + grid_logic_var.SMALL_FUSION_COUNT#

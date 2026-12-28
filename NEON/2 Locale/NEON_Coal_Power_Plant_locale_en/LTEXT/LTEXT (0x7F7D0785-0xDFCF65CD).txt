@@ -1,0 +1,14 @@
+Monthly Cost:    #m:ea54d286#
+
+Power Generated: #d:27812852# MWh/month
+Distribution Capacity Used: #d:E652E51F# kVA
+
+The smallest coal-fired boiler available, this plant is very cheap to operate and only pollutes a little more than the largest Natural Gas power plant.
+Created by Shy Dude
+
+75 years - Size: 2x3 - Bulldoze: #m:099AFACD#
+Provides 7 §, 4 §§, and 1 §§§ Jobs
+Garbage: 8 -- Water: #d:C8ED2D84#
+Average Cost/GWh: §168.71
+
+Plant Type: Small Base Load

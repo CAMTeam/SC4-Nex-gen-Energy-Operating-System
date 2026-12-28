@@ -1,0 +1,1 @@
+#grid_logic_var.BAT_UNUSED# MWh

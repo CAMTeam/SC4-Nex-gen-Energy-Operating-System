@@ -1,0 +1,1 @@
+#game.trend_value(game_trends.G_POWER_EXPORTED,0)# MWh

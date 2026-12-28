@@ -1,0 +1,16 @@
+While non-polluting, these 1 MW wind turbines are the 3rd most expensive source of power available. You can build 25 for every Wind Farm Maintenance Facility constructed in the city.
+
+Created by Maxis Corporation
+
+Monthly Cost:    #m:ea54d286#
+Power Generated: #d:27812852# MWh/month
+Distribution Capacity Used: #d:E652E51F# kVA
+Provides no Jobs
+Bulldoze: #m:099AFACD#
+Garbage: 0
+Water: 0
+20 years
+Average Cost/GWh: §758.42
+
+Plant Type: Small Intermediate
+Size: 2x1

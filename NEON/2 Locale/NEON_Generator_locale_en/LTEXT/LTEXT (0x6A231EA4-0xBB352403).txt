@@ -1,0 +1,6 @@
+800 kW Container Diesel Generator is not available.
+Requirements:
+    - Distribution Capacity less than #unlock_variables.DIESEL_GEN_945_KW_DISTRIB_AVAIL# kVA
+    - Game Month of 1st year greater than #unlock_variables.DIESEL_GEN_945_KW_MONTH_AVAIL#
+----------------------------------------------------------
+    - #run_grid_balance_variables ("D")# kVA Distribution Capacity Available

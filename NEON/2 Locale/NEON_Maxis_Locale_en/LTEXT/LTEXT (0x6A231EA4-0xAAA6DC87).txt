@@ -1,0 +1,9 @@
+184 MW Fusion Plant is not available.
+Requirements:
+    - City high-tech industry population: #unlock_variables.FUSION_IHT_POP#
+    - Total city energy demands plus deals: #unlock_variables.FUSION_ENERGY_DEMAND#
+    - Unused Transmission Capacity: #kva_rating.ID_BB350088# kVA
+----------------------------------------------------------
+    - #game.g_city_iht_population# High-Tech Industry Population
+    - #grid_logic_var.MWH_DEMAND_TOTAL# MWh City Demand
+    - #run_grid_balance_variables ("T")# kVA Transmission Capacity Available

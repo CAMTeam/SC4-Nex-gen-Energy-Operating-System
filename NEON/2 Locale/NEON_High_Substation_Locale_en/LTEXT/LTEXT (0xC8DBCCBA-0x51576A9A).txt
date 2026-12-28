@@ -1,0 +1,11 @@
+Monthly Cost:    #m:ea54d286#
+
+These larger transmission stations can carry up to 16 megawatts and have lower per MVA maintenance costs and waste less power. As with the smaller transmission station, these have severely negative effects for Residential, Commercial, and High-tech Industrial lots.
+Created by homefryes
+Re-lotted by Kloudkicker
+
+Lot Size: 2x4 -- Bulldoze: #m:099AFACD#
+Provides 3 §, 4 §§, and 2 §§§ Jobs
+Garbage: 10 -- Water: #d:C8ED2D84#
+
+Transmission Station

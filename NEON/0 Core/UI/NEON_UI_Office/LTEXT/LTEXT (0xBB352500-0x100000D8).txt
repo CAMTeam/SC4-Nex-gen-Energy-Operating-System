@@ -1,0 +1,8 @@
+Minimum percentage of Demanded Load that MUST come from Peak Load sources + Exported Power
+
+Easy Difficulty - 20%
+Medium without Maintenance Facility - 30%
+Medium with Maintenance Facility - 20%
+Hard without Maintenance Facility - 40%
+Hard with Maintenance Facility - 30%
+Hard with Research Facility - 20%

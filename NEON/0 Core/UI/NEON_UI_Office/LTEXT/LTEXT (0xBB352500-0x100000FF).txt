@@ -1,0 +1,2 @@
+Total number of power plants of each type that are operating in the city and are not directly supported by NEON
+

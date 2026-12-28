@@ -1,0 +1,7 @@
+4.4 MW Geothermal Power Plant is not available.
+Requirements:
+    - Base Load Available: #unlock_variables.GEOTHERMAL_4_MW_BASE_DEMAND#
+    - Unused Distribution Capacity: #kva_rating.ID_BB350171# kVA
+----------------------------------------------------------
+    - #grid_logic_var.MAX_B_POWER-grid_logic_var.USED_B_POWER# Base Load Available
+    - #run_grid_balance_variables ("D")# kVA Distribution Capacity Available

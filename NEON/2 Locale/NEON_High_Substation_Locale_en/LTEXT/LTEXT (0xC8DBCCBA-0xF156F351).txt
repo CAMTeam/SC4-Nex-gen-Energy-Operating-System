@@ -1,0 +1,11 @@
+Monthly Cost:    #m:ea54d286#
+
+The largest transmission station channeling 96 megawatts, it can carry a good portion of the power from even the largest nuclear reactors.
+Created by homefryes
+Re-lotted by Kloudkicker
+
+Lot Size: 6x6 -- Bulldoze: #m:099AFACD#
+Provides 18 §, 25 §§, and 8 §§§ Jobs
+Garbage: 50 -- Water: #d:C8ED2D84#
+
+Transmission Station

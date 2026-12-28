@@ -1,0 +1,9 @@
+12 MW Clean Coal Power Plant is not available.
+Requirements:
+    - City high-tech industry population: #unlock_variables.CLEANCARBON_IHT_POP#
+    - Total city energy demand plus deals: #unlock_variables.CLEANCOAL_15_MW_ENERGY_DEMAND#
+    - Unused Transmission Capacity: #kva_rating.ID_BB3500B8# kVA
+----------------------------------------------------------
+    - #game.g_city_iht_population# Current high-tech industry population
+    - #grid_logic_var.MWH_DEMAND_TOTAL# MWh City Demand
+    - #run_grid_balance_variables ("T")# kVA Transmission Capacity Available

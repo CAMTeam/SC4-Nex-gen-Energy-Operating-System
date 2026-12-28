@@ -1,0 +1,1 @@
+#grid_logic_var.USED_P_POWER# MWh

@@ -1,0 +1,13 @@
+Monthly Cost:    #m:ea54d286#
+
+Power Generated: #d:27812852# MWh/month
+
+Half as polluting compared to diesel generators, they are however more expensive to operate as they require periodic refilling of their fuel tank.
+Created by Andreas Roth
+
+50 years - Size: 1x1 - Bulldoze: #m:099AFACD#
+Provides 2 § and 1 §§ Jobs
+Garbage: 1 -- Water: #d:C8ED2D84#
+Average Cost/GWh: §742.78
+
+Plant Type: Peak Generator

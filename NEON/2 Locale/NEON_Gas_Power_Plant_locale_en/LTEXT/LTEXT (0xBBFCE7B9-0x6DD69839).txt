@@ -1,0 +1,14 @@
+Monthly Cost:    #m:ea54d286#
+
+Power Generated: #d:27812852# MWh/month
+Transmission Capacity Used: #d:E652E51F# kVA
+
+Produces two and a half times the power of the largest Oil Power Plant with 40% less pollution but at 75% greater cost per MW, it is the largest petroleum plant available.
+Created by Simmer2
+
+75 years - Size: 9x7 - Bulldoze: #m:099AFACD#
+Provides 146 §, 78 §§, and 26 §§§ Jobs
+Garbage: 105 -- Water: #d:C8ED2D84#
+Average Cost/GWh: §601.50
+
+Plant Type: Large Peak Load

@@ -1,0 +1,12 @@
+Monthly Cost:    #m:ea54d286#
+
+Used to convert the low voltage DC output of PV Panels to AC household voltage. You can build 8 before needing a Step up Transformer.
+Created by Simmer2
+
+Lot Size: 1x1 -- Bulldoze: #m:099AFACD#
+Provides no Jobs
+Garbage: 0 -- Water: #d:C8ED2D84#
+Power Used: #d:27812854#
+
+Intermediate Electrical Feature (Special)
+

@@ -1,0 +1,1 @@
+#grid_logic_var.GENERATOR_P_D_POWER# MWh

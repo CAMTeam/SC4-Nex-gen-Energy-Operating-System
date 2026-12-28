@@ -1,0 +1,1 @@
+#(grid_logic_var.GENERATOR_B_D_POWER / math.max(grid_logic_var.GEN_B_POWER,1)) * 100#%

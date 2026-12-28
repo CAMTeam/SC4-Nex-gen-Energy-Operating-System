@@ -1,0 +1,10 @@
+Monthly Cost:    #m:ea54d286#
+
+The most powerful substation that can fit on such a small plot of land, these units can provide power for up to 80 pole-mount transformers. Still has just as negative an effect on Residential and high-tech Industrial lots nearby as the earlier models.
+Created by Pegasus
+
+Lot Size: 1x1 -- Bulldoze: #m:099AFACD#
+Provides 1 §§ Job
+Garbage: 1 -- Water: #d:C8ED2D84#
+
+Distribution Substation

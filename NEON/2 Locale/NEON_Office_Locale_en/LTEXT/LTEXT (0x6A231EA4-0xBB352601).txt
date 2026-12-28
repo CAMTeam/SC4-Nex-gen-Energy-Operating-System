@@ -1,0 +1,4 @@
+SM2 Energy Corp's SINGO Maintenance Facility is not available.
+Requirements:
+    - SINGO Front Office (#sc4game.automata.get_source_building_count(hex2dec("BB350200"))# built)
+    - Large Power Plants: #unlock_variables.AMPS_MAINT_FACILITY_POWER_PLANT# (#grid_logic_var.LARGE_POWER_COUNT# built)

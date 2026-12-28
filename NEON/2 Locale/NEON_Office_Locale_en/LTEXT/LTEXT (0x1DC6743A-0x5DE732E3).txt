@@ -1,0 +1,11 @@
+Monthly Income: #m:ea54d286#
+
+A general office building where the power company conducts most of its accounting and contracting business. In addition to a monthly income, it attracts other businesses and residents.
+Created by Kloudkicker
+
+Lot Size: 5x5 -- Bulldoze: #m:099AFACD#
+Provides 30 §, 230 §§, and 35 §§§ Jobs
+Garbage: 5 -- Water: #d:C8ED2D84#
+Power: #d:27812854#
+
+Central Office

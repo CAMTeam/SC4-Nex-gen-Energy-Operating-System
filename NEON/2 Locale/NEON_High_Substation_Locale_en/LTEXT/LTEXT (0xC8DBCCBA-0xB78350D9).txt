@@ -1,0 +1,10 @@
+Monthly Cost:    #m:ea54d286#
+
+A warning to watercraft that high voltage transmission lines are directly below. Place every 5 squares to run power across rivers or connect Offshore Wind Turbines to a Shoreline Substation.
+Created by Simmer2
+
+Lot Size: 1x1 -- Bulldoze: #m:099AFACD#
+Provides no Jobs
+Garbage: 0 -- Water: #d:C8ED2D84#
+
+Electrical Feature

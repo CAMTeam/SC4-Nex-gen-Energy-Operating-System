@@ -1,0 +1,5 @@
+6 MVA Industrial Transformer is not available.
+Requirements:
+    - City Dirty and Manufacturing pop.: #unlock_variables.IND_TRANS_6_MVA_IDM_POP#
+----------------------------------------------------------
+    - #game.g_city_id_population+game.g_city_im_population# Current Dirty and Manufacturing pop.

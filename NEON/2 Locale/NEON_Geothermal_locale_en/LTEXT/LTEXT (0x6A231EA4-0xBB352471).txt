@@ -1,0 +1,7 @@
+12 MW Geothermal Power Plant is not available.
+Requirements:
+    - Base Load Available: #unlock_variables.GEOTHERMAL_10_MW_BASE_DEMAND#
+    - Unused Transmission Capacity: #kva_rating.ID_BB350071# kVA
+----------------------------------------------------------
+    - #grid_logic_var.MAX_B_POWER-grid_logic_var.USED_B_POWER# Base Load Available
+    - #run_grid_balance_variables ("T")# kVA Transmission Capacity Available

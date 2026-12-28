@@ -1,0 +1,1 @@
+#math.floor (math.random()*0.6656*((sc4game.automata.get_source_building_count(hex2dec("BB350010"))*mwh_rating.ID_BB350010) + (sc4game.automata.get_source_building_count(hex2dec("BB350011"))*mwh_rating.ID_BB350011) + (sc4game.automata.get_source_building_count(hex2dec("BB350150"))*mwh_rating.ID_BB350150)))#

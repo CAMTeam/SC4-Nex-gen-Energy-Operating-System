@@ -6,8 +6,8 @@ for SimCity 4 Deluxe / Rush Hour **1.1.641**. The DLL is loaded by the game
 through GZCOM. It computes NEON's grid model in C++, checks power-plant
 exemplars as they load, gives the results to NEON's Lua through the `neon`
 table, and can limit the power the game delivers. It works together with NEON's
-data files (`.dat` plugins with exemplars, UI, texts and Lua), which are part of
-the mod and are not in this repository.
+data files (`.dat` plugins with exemplars, UI, texts and Lua), whose sources are
+in `NEON/`.
 
 Your work is judged on three things, in this order:
 
@@ -116,8 +116,8 @@ Work from the repository root. Read this whole file before your first change.
   ships, the grid values are 0 and only the rewards that do not depend on the grid
   stay available (`tests/dll_only_test.py`, checked by `tests.yml`).
 - **Never edit a `.dat` by hand and never commit one** (nor any other SC4
-  package file: `.SC4Lot`, `.SC4Desc`, `.SC4Model`). Data files are changed by
-  the scripts in `tools/`: change the script or its inputs (section 5). The one
+  package file: `.SC4Lot`, `.SC4Desc`, `.SC4Model`). Data files are built from
+  the sources in `NEON/` by `tools/build_dat.py`: change the sources (section 5). The one
   `.SC4Lot` in `tools/mod/extra/` was there before this rule: do not change it
   or add others.
   <!-- DECIDE (owner): keep that lot here, or move it to the mod's repository. -->
@@ -206,11 +206,16 @@ For data, fidelity means **every value is right and has a reason**.
 
 ### 5.1 How data files are made
 
-- NEON's `.dat` files belong to the mod
-  ([Colossus_Addon_Mod](https://github.com/UlisseWolf/Colossus_Addon_Mod)). The
-  scripts in `tools/mod/` change **a copy** of the mod folder and write the result
-  elsewhere: to change a `.dat`, change the script or its inputs, run it, and
-  commit only the script and inputs.
+- The sources of NEON's `.dat` files are in `NEON/`, one folder per `.dat`, in the
+  format of [Colossus_Addon_Mod_RCI_Controllers](https://github.com/CAMTeam/Colossus_Addon_Mod_RCI_Controllers)
+  (`README.md`, section *Mod data*). To change a `.dat`, edit its source files and
+  build it with `python tools/build_dat.py`. Commit only the sources; `build/` is
+  ignored by Git.
+- Do not rename or change a `.TGI` file of an existing entry (5.2). A new entry
+  needs its file and its `.TGI`.
+- `tools/extract_dat.py` does the reverse, to import a `.dat` changed with Reader.
+  The scripts in `tools/mod/` work on **a copy** of the mod folder with the built
+  `.dat` files.
 - Generation must be **reproducible**: the same inputs give the same file.
   Write the exact command in the script's docstring. For the `.inc` files it is
   `python tools/gen_legacy_groups.py lua/NEON_LUA.txt src/NeonLegacyGroups.inc`
@@ -283,8 +288,9 @@ file's comment or in the PR). "Looked reasonable" is not a reason.
 
 ### 5.5 Data that lives in other repositories
 
-The DLL reads data maintained elsewhere, above all NEON's exemplars, patches and
-texts in [UlisseWolf/Colossus_Addon_Mod](https://github.com/UlisseWolf/Colossus_Addon_Mod).
+NEON also uses data maintained elsewhere: the Maxis power plants of CAM in
+[UlisseWolf/Colossus_Addon_Mod](https://github.com/UlisseWolf/Colossus_Addon_Mod)
+and the lots of other creators that the patches in `NEON/` modify.
 
 - If your code depends on an exemplar or property from another repository,
   name the repository and the entry in the code comment and in the PR.
@@ -428,10 +434,11 @@ When a change adds or alters a feature, update in the same PR:
 | `docs/README.it.md` | full documentation in Italian: how each part works, changelog, open questions |
 | `src/*.h` header comments | how each component works and which game code it touches |
 | `src/NeonIds.h` | property IDs, message IDs and occupant groups |
+| `NEON/` | sources of the mod's `.dat` files: patches, texts, UI, images |
 | `lua/` | NEON's Lua: reference, shipped version and bridge |
 | `tests/` | comparison tests and unit tests; the commands are in `docs/README.it.md`, section *Prove fatte*, and in `.github/workflows/tests.yml` |
 | `tools/*.py`, `tools/mod/*.py` docstrings | exemplar audit, generators and mod-maintenance scripts, with the commands |
-| [Colossus_Addon_Mod](https://github.com/UlisseWolf/Colossus_Addon_Mod) | the mod: NEON's `.dat` files |
+| [Colossus_Addon_Mod](https://github.com/UlisseWolf/Colossus_Addon_Mod) | the mod NEON is part of |
 | [SC4-System-Integration-Module](https://github.com/CAMTeam/SC4-System-Integration-Module) | the sister DLL (SC4SIM) and its reverse-engineering notes |
 | `vendor/sc4-resource-loading-hooks/include` | the exemplar load hook interfaces |
 | `vendor/gzcom-dll/gzcom-dll/include` | the game interfaces |

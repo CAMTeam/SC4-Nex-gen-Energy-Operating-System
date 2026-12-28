@@ -1,0 +1,2 @@
+Total production capacity of each plant type in MWh per month
+

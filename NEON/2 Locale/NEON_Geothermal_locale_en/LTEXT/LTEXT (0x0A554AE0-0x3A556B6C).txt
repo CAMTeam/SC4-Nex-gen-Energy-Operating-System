@@ -1,0 +1,14 @@
+Monthly Cost:    #m:ea54d286#
+
+Power Generated: #d:27812852# MWh/month
+Transmission Capacity Used: #d:E652E51F# kVA
+
+The largest geothermal plant, their use is limited to areas that need to lower the cost per megawatt and aren't already using a lot of other Base Load plants.
+Created by Simmer2
+
+100 years - Size: 4x4 - Bulldoze: #m:099AFACD#
+Provides 12 §, 19 §§, and 3 §§§ Jobs
+Garbage: 4 -- Water: #d:C8ED2D84#
+Average Cost/GWh: §362.93
+
+Plant Type: Large Base Load

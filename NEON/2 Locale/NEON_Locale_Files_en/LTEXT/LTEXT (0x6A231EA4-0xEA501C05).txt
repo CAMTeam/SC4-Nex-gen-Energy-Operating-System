@@ -1,0 +1,1 @@
+OK, so the enviro-nuts have been complaining that nuclear fission is a threat--you can cork their complaints with a fusion power plant. Sure it costs some bucks, but once installed it delivers the goods, and it's safe to boot. Go <a href="#link_id#game.tool_plop_building(building_tool_types.HYDROGEN_POWER_PLANT)">Fusion</a> and watch #city# go farther.

@@ -1,0 +1,6 @@
+5 MW PV Power Plant is not available.
+Requirements:
+    - 128 or more 200 kW PV Panel Sets (#grid_logic_var.PV_PANEL_SETS# built)
+    - Unused Distribution Capacity: #kva_rating.ID_BB350150# kVA
+----------------------------------------------------------
+    - #run_grid_balance_variables ("D")# kVA Distribution Capacity Available

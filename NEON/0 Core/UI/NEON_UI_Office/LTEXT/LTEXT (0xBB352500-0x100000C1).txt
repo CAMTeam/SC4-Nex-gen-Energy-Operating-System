@@ -1,0 +1,2 @@
+Percent of Base Load power generated that comes from Base Load Generators
+

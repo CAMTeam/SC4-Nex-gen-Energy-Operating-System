@@ -1,0 +1,1 @@
+He has chosen #city# as the place to build a <a href="#link_id#game.tool_plop_building(building_tool_types.SOLAR_POWER_PLANT)">Solar Thermal Power Plant</a>. I can hardly wait to fire it up! I've got my sunglasses ready.

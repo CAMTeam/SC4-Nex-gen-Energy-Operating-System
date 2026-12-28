@@ -1,0 +1,1 @@
+#math.max(grid_logic_var.TRANSFORM_AVAILABLE,0)# kVA

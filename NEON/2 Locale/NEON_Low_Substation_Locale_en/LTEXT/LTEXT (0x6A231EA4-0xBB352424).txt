@@ -1,0 +1,5 @@
+1,500 kVA Commercial Transformer is not available.
+Requirements:
+    - City Commercial Service population: #unlock_variables.COM_TRANS_1500_KVA_CS_POP#
+----------------------------------------------------------
+    - #game.g_city_cs1_population+game.g_city_cs2_population+game.g_city_cs3_population# Current Com. Service population

@@ -1,0 +1,10 @@
+Monthly Cost:    §0
+
+A small town power company maintenance yard that allows the Power Company to locally service their transformers, substations, transmission lines and stations, and power plants.
+Created by Simmer2
+
+Lot Size: 4x4 -- Bulldoze: #m:099AFACD#
+Provides 43 §, 27 §§, and 3 §§§ Jobs
+Garbage: 10 -- Water: #d:C8ED2D84#
+
+Maintenance Facility

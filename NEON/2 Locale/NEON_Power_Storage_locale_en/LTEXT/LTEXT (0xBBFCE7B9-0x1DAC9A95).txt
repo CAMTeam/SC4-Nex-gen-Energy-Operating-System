@@ -1,0 +1,11 @@
+Monthly Cost:    #m:ea54d286#
+
+Similar to the smaller Powerpacks, this facility can swap out old batteries for new ones, eliminating the life expectancy at the cost of higher maintenance. Converts 300 MWh of Intermediate or Base power to Peak power.
+Created by Simmer2
+
+Lot Size: 5x4 -- Bulldoze: #m:099AFACD#
+Provides 20 §, 38 §§, and 18 §§§ Jobs
+Garbage: 200 -- Water: #d:C8ED2D84#
+Power Used: #d:27812854#
+
+Power Storage Electrical Feature

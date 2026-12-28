@@ -1,0 +1,14 @@
+EQZT1###
+ParentCohort=Key:{0x00000000,0x00000000,0x00000000}
+PropCount=0x0000000B
+0x00000010:{"Exemplar Type"}=Uint32:0:{0x00000028}
+0x00000020:{"Exemplar Name"}=String:1:{"submenu-SM2 Solar Modular Power Plant"}
+0x49CAC341:{"Plop Cost"}=Sint64:0:{0x0000000000000000}
+0x8A2602B8:{"Item Icon"}=Uint32:0:{0xBFBC802C}
+0x8A2602B9:{"Item Order"}=Uint32:0:{0xFFFFFEA0}
+0x8A2602BB:{"Item Button ID"}=Uint32:0:{0xBFBC802C}
+0x8A2602CA:{"Item Submenu Parent ID"}=Uint32:0:{0x0C7A83E6}
+0x8A2602CC:{"Item Button Class"}=Uint32:0:{0x00000001}
+0x8A416A99:{"User Visible Name Key"}=Uint32:3:{0x2026960B,0x123007BB,0xBFBC802C}
+0x8A94EEE0:{"Catalog Monthly Cost (float)"}=Float32:1:{0}
+0xCA416AB5:{"Item Description Key"}=Uint32:3:{0x2026960B,0x123006AA,0xBFBC802C}

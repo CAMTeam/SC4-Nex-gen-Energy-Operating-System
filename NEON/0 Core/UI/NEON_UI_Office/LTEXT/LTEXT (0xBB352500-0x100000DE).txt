@@ -1,0 +1,2 @@
+Total transformer capacity from all operational transformers in the city in kilovolt-amps
+

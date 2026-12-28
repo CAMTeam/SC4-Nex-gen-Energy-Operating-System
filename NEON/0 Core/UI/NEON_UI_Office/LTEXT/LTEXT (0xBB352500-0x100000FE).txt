@@ -1,0 +1,2 @@
+Percentage of Power Storage capacity that is not being used
+

@@ -1,0 +1,26 @@
+SINGO: SimNation Independent Grid Operator
+NEON by Ulisse Wolf, based on AMPS (Allied Municipal Power of Simtropolis)
+AMPS created by Roberta Elder (RobertaME)
+
+AMPS Logo Created by Cyclone Boom
+
+Thanks go to the 2003 Maxis Team that gave us this wonderful sandbox to play in...
+
+Special thanks go to:
+My father, who taught me everything he knows about electronics and computers. I wouldn't be here to do this if it wasn't for his guidance and support. I love you, Daddy!
+
+Simmer2 for his beautifully varied lots that were the inspiration behind beginning this project, as well as support and ideas during development.
+
+Andreas on sc4devotion.com for teaching me the basics of Reward LUA code back in 2019.
+
+Kloudkicker for creating the transformer lots and the Wind Farm facility, re-lotting some older Transmission stations, a full set of Power Company buildings, in addition to countless hours playtesting and helping me refine the mod's balance.
+
+Cyclone Boom for the wonderful job he did on the logo and for being an excellent mediator in times of difficulty.
+
+Also metarvo, rivit, Ryuu Tenno, Whte_rbt, and many others for their input, ideas, and help in the development thread making this mod possible.
+
+My kids for putting up with their mother's insanity over a game as old as they are... and my loving SO for letting me spend so much of my free time working on this silly project. Thanks so much, love!
+
+CorinaMarie for having the patience to stick with me and walk me through the finer points of LUA packages and how they are executed, as well as being generally helpful and, not least of all, coming up with the name AMPS. You are a part of us all and I dedicate this mod to you.
+
+And lastly, my late brother John (a.k.a. Skyroguen) who talked me into making this mod in the first place. I love you and miss you so much!

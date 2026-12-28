@@ -1,0 +1,5 @@
+23 MW Oil Power Plant is not available.
+Requirements:
+    - Unused Transmission Capacity: #kva_rating.ID_BB350090# kVA
+----------------------------------------------------------
+    - #run_grid_balance_variables ("T")# kVA Transmission Capacity Available

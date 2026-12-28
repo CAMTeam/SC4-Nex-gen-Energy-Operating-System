@@ -1,0 +1,2 @@
+Total number of each plant type that is a Large Power Plant (powered through transmission stations)
+

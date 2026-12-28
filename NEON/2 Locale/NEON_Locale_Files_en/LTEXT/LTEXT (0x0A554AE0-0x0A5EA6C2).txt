@@ -1,0 +1,6 @@
+Cost per Segment:  #m:49cac341#
+Cost per Tower:  #m:6ad54804#
+
+Monthly Cost: #m:8a94eee0# per segment
+
+Drag lines from one zone to another or from the plant, or more typically from one of the city's Transmission Substations near the plant to another substation near your industrial areas, to carry the energy to your city.

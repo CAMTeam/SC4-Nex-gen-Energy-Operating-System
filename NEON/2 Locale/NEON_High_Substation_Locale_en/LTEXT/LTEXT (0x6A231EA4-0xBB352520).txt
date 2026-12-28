@@ -1,0 +1,5 @@
+10 MVA Maxis Power Substation is not available.
+Requirements:
+    - Unused Distribution Capacity: #kva_rating.ID_BB350120# kVA
+----------------------------------------------------------
+    - #run_grid_balance_variables ("D")# kVA Distribution Capacity Available

@@ -1,0 +1,2 @@
+Total power produced by all Intermediate sources, minus power converted by Power Storage, in MWh per month
+

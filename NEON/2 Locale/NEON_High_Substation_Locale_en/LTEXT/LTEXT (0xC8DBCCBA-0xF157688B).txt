@@ -1,0 +1,11 @@
+Monthly Cost:    #m:ea54d286#
+
+These stations can handle up to 28 megawatts of power production, able to carry the output of all but the largest power plants on their own.
+Created by homefryes
+Re-lotted by Kloudkicker
+
+Lot Size: 4x4 -- Bulldoze: #m:099AFACD#
+Provides 5 §, 7 §§, and 2 §§§ Jobs
+Garbage: 17 -- Water: #d:C8ED2D84#
+
+Transmission Station
