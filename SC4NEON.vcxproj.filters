@@ -19,8 +19,10 @@
     <ClCompile Include="vendor\gzcom-dll\gzcom-dll\src\cRZBaseString.cpp"><Filter>gzcom-dll</Filter></ClCompile>
     <ClCompile Include="vendor\gzcom-dll\gzcom-dll\src\cRZBaseVariant.cpp"><Filter>gzcom-dll</Filter></ClCompile>
     <ClCompile Include="vendor\gzcom-dll\gzcom-dll\src\cRZCOMDllDirector.cpp"><Filter>gzcom-dll</Filter></ClCompile>
+    <ClCompile Include="vendor\gzcom-dll\gzcom-dll\src\SC4String.cpp"><Filter>gzcom-dll</Filter></ClCompile>
     <ClCompile Include="vendor\gzcom-dll\gzcom-dll\src\SCLuaUtil.cpp"><Filter>gzcom-dll</Filter></ClCompile>
     <ClCompile Include="vendor\gzcom-dll\gzcom-dll\src\SCPropertyUtil.cpp"><Filter>gzcom-dll</Filter></ClCompile>
+    <ClCompile Include="vendor\gzcom-dll\gzcom-dll\src\STLPORTCharString.cpp"><Filter>gzcom-dll</Filter></ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\NeonEnforcement.h"><Filter>NEON</Filter></ClInclude>

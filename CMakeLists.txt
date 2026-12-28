@@ -29,8 +29,10 @@ set(GZCOM_SOURCES
   ${GZCOM}/src/cRZBaseString.cpp
   ${GZCOM}/src/cRZBaseVariant.cpp
   ${GZCOM}/src/cRZCOMDllDirector.cpp
+  ${GZCOM}/src/SC4String.cpp
   ${GZCOM}/src/SCLuaUtil.cpp
   ${GZCOM}/src/SCPropertyUtil.cpp
+  ${GZCOM}/src/STLPORTCharString.cpp
 )
 add_library(SC4NEON SHARED ${SC4NEON_SOURCES} ${GZCOM_SOURCES})
 target_include_directories(SC4NEON PRIVATE

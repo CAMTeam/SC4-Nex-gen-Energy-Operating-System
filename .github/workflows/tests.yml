@@ -1,0 +1,91 @@
+name: Tests
+
+# Runs the tests that need no game and no MSVC (AGENTS.md, workflow step 5). Add every new test here.
+
+on:
+  push:
+    branches: [staging, master]
+  pull_request:
+    branches: [staging, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lua-equivalence:
+    # The C++ grid model and the shipped Lua against the original Lua model (README.md, section Testing).
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install lupa
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet lupa==2.8
+
+      - name: Build the model driver
+        run: g++ -std=c++20 tests/model_driver.cpp src/NeonGridModel.cpp -o model_driver
+
+      # The scripts print the failing cities but always exit with 0: grep turns a mismatch into a failure.
+      - name: C++ model against the Lua
+        # Without geothermal plants, whose values differ on purpose.
+        run: |
+          "$RUNNER_TEMP/venv/bin/python" tests/compare_with_lua.py lua/NEON_LUA.txt ./model_driver 300 --exclude-geo | tee out.txt
+          grep -q '^cities: 300, failing: 0,' out.txt
+
+      - name: Lua bridge, with and without the DLL
+        # The original Lua is not in the repository, so NEON_LUA.txt is compared with itself: the no-dll half only
+        # shows that the fallback runs; the dll half compares the bridge and the C++ model with that fallback.
+        run: |
+          "$RUNNER_TEMP/venv/bin/python" tests/bridge_test.py lua/NEON_LUA.txt lua/NEON_LUA.txt ./model_driver | tee out.txt
+          grep -q '^no-dll : 40 cities, failing 0$' out.txt
+          grep -q '^dll : 40 cities, failing 0$' out.txt
+
+      - name: DLL-only Lua
+        run: |
+          "$RUNNER_TEMP/venv/bin/python" tests/dll_only_test.py lua/NEON_LUA.txt lua/NEON_LUA.txt lua/NEON_LUA_DLL_ONLY.txt ./model_driver | tee out.txt
+          grep -q '^dll : 100 cities, failing 0$' out.txt
+          grep -q '^dll : 69 reward conditions, 0 errors,' out.txt
+          # Without the DLL: every grid value is 0, the advisor warns, and only one reward stays available.
+          grep -qF "no-dll: returns {'T': 0, 'D': 0, 'X': 0, 'I': 0, 'B': 0, 'P': 0} | warning trigger True" out.txt
+          grep -q '^no-dll : 69 reward conditions, 0 errors, 1 available$' out.txt
+
+  unit-tests:
+    # The C++ unit tests of tests/ (exemplar rules, enforcement calculation).
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Exemplar rules
+        run: |
+          g++ -std=c++20 -Isrc tests/rules_test.cpp src/NeonRules.cpp src/NeonGridModel.cpp -o rules_test
+          ./rules_test
+
+      - name: Grid enforcement
+        # Prints the results without checking them: it only fails if it does not build or crashes.
+        run: |
+          g++ -std=c++20 -Isrc tests/enforcement_test.cpp src/NeonEnforcement.cpp src/NeonGridModel.cpp -o enforcement_test
+          ./enforcement_test
+
+  pr-check-script:
+    # The PR checks script itself (.github/scripts/check_pr.py).
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Test check_pr.py
+        run: python3 .github/scripts/test_check_pr.py
