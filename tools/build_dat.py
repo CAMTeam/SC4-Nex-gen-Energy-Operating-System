@@ -27,10 +27,10 @@ import os
 import re
 import struct
 import sys
-import time
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SOURCES = "NEON"  # folder of the .dat sources, at the repository root
+BUILD_DATE = 1798416000  # 2026-12-28 00:00 UTC, fixed so that the same sources give the same file
 
 TYPE_LTEXT = 0x2026960B
 TYPE_EXEMPLAR = 0x6534284A
@@ -161,9 +161,18 @@ def collect_entries(src):
             if tgi in entries:
                 raise BuildError(f"duplicate TGI {tgi_str(tgi)} in {data_path}")
             raw = read_source(data_path)
-            if raw[:4] in (b"EQZT", b"CQZT"):
+            if not raw:
+                raise BuildError(f"{data_path}: empty file")
+            is_text = data_path.endswith(".txt")
+            if is_text and raw.startswith(b"\xef\xbb\xbf"):
+                raise BuildError(f"{data_path}: save it as UTF-8 without BOM")
+            if tgi[0] in (TYPE_EXEMPLAR, TYPE_COHORT) and is_text:
                 data = encode_exemplar(raw.decode("utf-8"), data_path)
-            elif tgi[0] == TYPE_LTEXT and data_path.endswith(".txt"):
+            elif tgi[0] == TYPE_LTEXT and is_text:
+                # The final line feed is not part of the text. A CRLF there means that an editor converted
+                # the line breaks, which are game data.
+                if raw.endswith(b"\r\n"):
+                    raise BuildError(f"{data_path}: ends with CRLF, the last line break must be LF")
                 data = encode_ltext(raw.decode("utf-8"))
             else:
                 data = raw
@@ -179,7 +188,6 @@ def tgi_str(tgi):
 
 def write_dbpf(entries, out_path):
     """Write an uncompressed DBPF 1.0 package with a 7.0 index (the SC4 format)."""
-    now = int(time.time())
     header_size = 96
     body = bytearray()
     index = bytearray()
@@ -191,7 +199,7 @@ def write_dbpf(entries, out_path):
     header = struct.pack(
         "<4s2I12x2I8I",
         b"DBPF", 1, 0,          # magic, major, minor
-        now, now,               # created, modified
+        BUILD_DATE, BUILD_DATE,  # created, modified
         7, len(entries),        # index major version, entry count
         index_offset, len(index),
         0, 0, 0,                # holes: count, offset, size
@@ -223,7 +231,16 @@ def find_dat_folders(top):
     return result
 
 
+def default_output(src, build_dir):
+    relative = os.path.relpath(os.path.realpath(src), os.path.realpath(REPO))
+    if relative.startswith(".."):
+        raise BuildError(f"{src}: outside the repository, give the output with -o")
+    return os.path.join(build_dir, relative + ".dat")
+
+
 def build(src, out_path):
+    if not os.path.isdir(src) or not is_dat_folder(src):
+        raise BuildError(f"{src}: not the folder of a .dat")
     entries = collect_entries(src)
     write_dbpf(entries, out_path)
     print(f"{out_path}  ({len(entries)} entries)")
@@ -244,7 +261,7 @@ def main():
             build(args.src[0], args.output)
             return 0
         for src in args.src or find_dat_folders(os.path.join(REPO, SOURCES)):
-            build(src, os.path.join(args.build_dir, os.path.relpath(os.path.abspath(src), REPO) + ".dat"))
+            build(src, default_output(src, args.build_dir))
     except BuildError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1

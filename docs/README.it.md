@@ -90,7 +90,7 @@ Sul file CAM allegato segnala la classe di carico mancante su tutte le 8 central
 
 ## Sorgenti dei file .dat
 
-`NEON/` contiene i sorgenti dei `.dat` della mod, nel formato di Colossus_Addon_Mod_RCI_Controllers: una cartella per ogni `.dat`, un file per ogni voce e accanto il file `.TGI`. `python tools/build_dat.py` li ricostruisce in `build/mod/NEON`; `tools/extract_dat.py` fa il percorso inverso. I lotti di altri autori (KK Transformer Lots e il lotto 88630077) non sono nel repository.
+`NEON/` contiene i sorgenti dei `.dat` della mod, nel formato di Colossus_Addon_Mod_RCI_Controllers: una cartella per ogni `.dat`, un file per ogni voce e accanto il file `.TGI`. `python tools/build_dat.py` li ricostruisce in `build/mod/NEON`; `tools/extract_dat.py` fa il percorso inverso. I KK Transformer Lots, di un altro autore, non sono nel repository; il lotto 88630077 non è convertito (una copia è in `tools/mod/extra/`).
 
 ## Strumenti per i file della mod
 

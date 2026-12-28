@@ -327,9 +327,9 @@ Follow the model of
   SC4Radio-Station analysis), so a UI caption that must be translated is set
   at run time from LTEXT.
 - **Encoding:** LTEXT sources are UTF-8. Line breaks inside game texts (CRLF)
-  are data: the PR that adds the first LTEXT sources to this repository also
-  creates `.gitattributes` with `*.txt -text` and `*.TGI -text` (as the
-  Ordinances repository does), so Git does not convert them.
+  are data: `.gitattributes` keeps Git from converting the files in `NEON/`, and
+  your editor must not convert them either. The last line feed of the file is
+  not part of the text.
 - **Translations:** English is the source text. When it changes, every
   language is updated in the same PR. Machine translations are allowed: keep
   the same numbers, placeholders and layout as the English text, and mark

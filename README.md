@@ -192,8 +192,8 @@ The built files have the same entries as the released ones, byte for byte, but a
 Python 3.8 or later.
 
 Not in this repository, because they contain lots of other creators: the five `KK_…dat` files of
-`2 Substation/KK_Transformer Lots Small` and `Transmission/PLOP_2x2_Maxis_Power_Substation_88630077.SC4Lot`. They come
-with the mod.
+`2 Substation/KK_Transformer Lots Small`, which come with the mod. The lot
+`PLOP_2x2_Maxis_Power_Substation_88630077.SC4Lot` is not converted either; `tools/mod/extra/` has a copy of it.
 
 ## Testing
 
