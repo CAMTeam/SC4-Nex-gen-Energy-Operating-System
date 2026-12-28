@@ -155,7 +155,7 @@ cmake --build build --config Release
 
 Dependencies:
 - `vendor/gzcom-dll`: the [SC4SDK gzcom-dll](https://github.com/SC4SDK/gzcom-dll) as a git submodule (the project
-  compiles its headers and five of its source files);
+  compiles its headers and seven of its source files);
 - `vendor/sc4-resource-loading-hooks/include`: the public headers, included in the repository.
 
 The C runtime is linked statically, so players do not need the Visual C++ Redistributable.
