@@ -1,8 +1,12 @@
-// Host-side checks of the special plants and of the battery stacks in the grid model. Exits with 1 on any failure.
+// Host-side checks of the special plants, the battery stacks and the values of the queried plant in the grid model. Exits with 1 on any failure.
 #include "../src/NeonGridModel.h"
 #include "../src/NeonIds.h"
+#include "../src/NeonQueryTokens.h"
 #include "../src/NeonRules.h"
+#include <algorithm>
+#include <cmath>
 #include <cstdio>
+#include <iterator>
 #include <string>
 #include <vector>
 using namespace NeonIds;
@@ -143,6 +147,72 @@ namespace
 		tesla.Update(0);
 		Check("stacks of the four SM2 Tesla lots", tesla["BATTERY_COUNT"], 8 + 16 + 40 + 160);
 	}
+
+	// The two values of the query window of a plant: the formulas of the former texts of NEON, one pair for each plant,
+	//   output: math.floor(mwh_rating * (1 + DEV_x_POWER / math.max(SUP_GEN_x_POWER, 1)))
+	//   used:   the same, multiplied by x_PERCENT before rounding down
+	// with x = the load class of the plant.
+	void TestQueriedPlant()
+	{
+		struct Case { const char* letter; uint32_t loadClass, fuel; double mwh; };
+		const Case cases[] = { { "I", kOgIntermediate, kOgWind, 1800 }, { "B", kOgBaseLoad, kOgCoal, 7500 },
+			{ "B", kOgBaseLoad, kOgFusion, 40000 }, { "P", kOgPeak, kOgOil, 6100 } };
+		City city;
+		std::vector<uintptr_t> keys;
+		for (const Case& c : cases) keys.push_back(city.Add({ 0x1004, 0x1400, c.fuel, c.loadClass }, c.mwh));
+		NeonGridInputs inputs;
+		inputs.powerDemanded = inputs.powerConsumed = 30000;
+		inputs.powerProduced = 50000; // less than the 55,400 MWh of the plants: they are old, so each one delivers less
+		city.model.Update(inputs);
+
+		for (size_t i = 0; i < std::size(cases); ++i)
+		{
+			const Case& c = cases[i];
+			const std::string x = c.letter;
+			const double factor = 1 + city[("DEV_" + x + "_POWER").c_str()] / std::max(city[("SUP_GEN_" + x + "_POWER").c_str()], 1.0);
+			NeonGridModel::PlantPower power;
+			Check("queried plant found", city.model.QueriedPlant(keys[i], power), 1);
+			Check("output of a plant of " + std::to_string(static_cast<int>(c.mwh)) + " MWh", power.output, std::floor(c.mwh * factor));
+			Check("used by the city", power.used, std::floor(c.mwh * city[(x + "_PERCENT").c_str()] * factor));
+			Check("an old plant gives less than its rating", power.output < c.mwh, 1);
+		}
+		NeonGridModel::PlantPower none;
+		Check("not a NEON building", city.model.QueriedPlant(9999, none), 0);
+
+		City waste; // half of the garbage that two equal plants can burn: each one gives half of its rating
+		const uintptr_t first = waste.Add({ kOgWasteToEnergy, kOgBaseLoad }, 1000);
+		waste.Add({ kOgWasteToEnergy, kOgBaseLoad }, 1000);
+		NeonGridInputs burned;
+		burned.garbageToEnergy = 10000;
+		burned.powerProduced = 1000;
+		waste.model.Update(burned);
+		NeonGridModel::PlantPower half;
+		waste.model.QueriedPlant(first, half);
+		Check("waste to energy follows the garbage burned", half.output, 500);
+
+		City unclassed;
+		const uintptr_t plain = unclassed.Add({ kOgSpecial }, 1200);
+		unclassed.Update(1200);
+		NeonGridModel::PlantPower rating;
+		unclassed.model.QueriedPlant(plain, rating);
+		Check("without a load class: the rating", rating.output, 1200);
+		Check("without a load class: nothing used", rating.used, 0);
+	}
+
+	void TestQueryTokens()
+	{
+		using namespace NeonQueryTokens;
+		const NeonGridModel::PlantPower power{ 7123, 6010 };
+		Check("token of the output", *PlantValue("neon_plant_output", power) == "7123", 1);
+		Check("token of the power used", *PlantValue("neon_plant_used", power) == "6010", 1);
+		Check("a token of the game is left alone", PlantValue("city", power).has_value(), 0);
+		Check("coal", NoteOf({ 0x1004, kOgCoal, kOgBaseLoad }).label, 0x10000083);
+		Check("fission", NoteOf({ kOgFission }).label, 0x10000086);
+		Check("a gas generator is not a gas plant", NoteOf({ kOgGenerators, kOgNaturalGas }).label, 0x1000007E);
+		Check("solar panels", NoteOf({ kOgGenerators, kOgSolar }).label, 0x10000081);
+		Check("a special plant has the general note", NoteOf({ kOgSpecial }).label, 0x10000083);
+		Check("the value goes with its label", NoteOf({ kOgWind }).value, 0x20000082);
+	}
 }
 
 int main()
@@ -150,6 +220,8 @@ int main()
 	TestSpecialPlants();
 	TestSpecialRules();
 	TestBatteryStacks();
+	TestQueriedPlant();
+	TestQueryTokens();
 	std::printf("failures: %d\n", failures);
 	return failures == 0 ? 0 : 1;
 }

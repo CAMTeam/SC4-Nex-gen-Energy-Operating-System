@@ -2,7 +2,7 @@
 
 [![Build](https://github.com/UlisseWolf/SC4-Nex-gen-Energy-Operating-System/actions/workflows/build.yml/badge.svg?branch=master)](https://github.com/UlisseWolf/SC4-Nex-gen-Energy-Operating-System/actions/workflows/build.yml)
 [![License: LGPL v2.1](https://img.shields.io/badge/License-LGPL_v2.1-blue.svg)](LICENSE)
-![Version](https://img.shields.io/badge/version-0.3.5-informational)
+![Version](https://img.shields.io/badge/version-0.3.6-informational)
 ![Game](https://img.shields.io/badge/SimCity_4-1.1.641-success)
 ![Platform](https://img.shields.io/badge/platform-Windows_x86-lightgrey)
 
@@ -11,7 +11,7 @@
 It moves NEON's grid simulation out of Lua and into C++, checks power-plant exemplars as the game loads them, and
 can make the game actually deliver only the power that the NEON grid is able to carry.
 
-> **Status:** source release, version 0.3.5. The model is verified against the original Lua outside the game (see
+> **Status:** source release, version 0.3.6. The model is verified against the original Lua outside the game (see
 > [Testing](#testing)); building with MSVC and in-game testing are the next steps.
 
 ---
@@ -66,6 +66,23 @@ can make the game actually deliver only the power that the NEON grid is able to 
 - **Safe fallback:** the DLL refuses to touch anything on an executable other than 1.1.641, and restores the
   constant when the city closes.
 
+### Query windows
+*Not yet tested in game.*
+- NEON has one query window per type of building instead of one per plant or transformer: high, medium and low voltage
+  transformers, Base, Intermediate and Peak plants, waste to energy, fusion, batteries, and the power-company office.
+- The DLL gives the texts of a building query window the values of the building that was clicked:
+
+  | Token | Value |
+  | --- | --- |
+  | `#neon_plant_output#` | MWh the plant can deliver now |
+  | `#neon_plant_used#` | how many of them the city uses |
+  | `#neon_plant_note#`, `#neon_plant_note_value#` | the last line of the window, by type of plant |
+
+- The names of the manufacturer, the construction and the service company are properties of the building, written by the
+  exemplar patches and shown by SC4SIM 1.14.0 or later.
+- A plant of another mod needs no window of its own: its query window (0x2A499F85) can be `0xBB3530C0` (Base),
+  `0xBB353160` (Intermediate) or `0xBB353090` (Peak).
+
 ### Tooling
 - `lua/NEON_LUA_DLL_ONLY.txt`, generated from the full script by `tools/make_dll_only.py`. It is 2,324 lines instead
   of 3,509, and it is the script that ships in NEON V 0.1.2.
@@ -80,7 +97,8 @@ can make the game actually deliver only the power that the NEON grid is able to 
 | NEON (Colossus Addon Mod) **V 0.1.2** | yes | Its `NEON_LUA_DLL_ONLY` needs this DLL. |
 | [sc4-lua-extensions](https://github.com/0xC0000054/sc4-lua-extensions) | yes | Some rating tables still read exemplars from Lua. |
 | [SC4ResourceLoadingHooks](https://github.com/0xC0000054/sc4-resource-loading-hooks) | recommended | Needed for the load-time exemplar checks. |
-| [SC4 System Integration Module](https://github.com/UlisseWolf/SC4-System-Integration-Module) | recommended | Provides `create_reward_utilities`. NEON defines a fallback if it is missing. |
+| [sc4-query-ui-hooks](https://github.com/0xC0000054/sc4-query-ui-hooks) | for the query windows | Without it they show the token names instead of the plant's values and the company names. |
+| [SC4 System Integration Module](https://github.com/UlisseWolf/SC4-System-Integration-Module) **1.14.0** | for the query windows | Shows the company names. Also provides `create_reward_utilities`; NEON defines a fallback if it is missing. |
 
 ## Installation
 
@@ -210,7 +228,7 @@ g++ -std=c++20 tests/model_driver.cpp src/NeonGridModel.cpp -o model_driver
 | `tests/bridge_test.py`: Lua bridge, 40 cities, with and without the DLL | 0 differences |
 | `tests/dll_only_test.py`: DLL-only script, 100 cities, the 69 reward conditions and all triggers | 0 differences, no errors without the DLL |
 | `tests/rules_test.cpp`: exemplar rules | pass |
-| `tests/grid_model_test.cpp`: special plants and battery stacks | pass |
+| `tests/grid_model_test.cpp`: special plants, battery stacks, values and tokens of the queried plant | pass |
 | `tests/enforcement_test.cpp`: grid enforcement calculation | pass |
 
 **Intended differences from the Lua:**
@@ -241,7 +259,7 @@ updates of the actions. The workflows in `.github/workflows`:
   description) or AI co-author trailer is in the description or the commits, and no SC4 package file (`.dat`,
   `.SC4Lot`, `.SC4Desc`, `.SC4Model`) is added or changed. Contributors and coding agents follow
   [`AGENTS.md`](AGENTS.md).
-- `release.yml` runs for a `vMAJOR.MINOR.PATCH` tag (or `v0.3.5-rc.1` for a prerelease). It refuses tags on commits
+- `release.yml` runs for a `vMAJOR.MINOR.PATCH` tag (or `v0.3.6-rc.1` for a prerelease). It refuses tags on commits
   that are not in `master` and tags that do not match `NEON_DLL_VERSION_STR` in `src/version.h`. Then the reusable
   workflow of [sc4-dll-actions](https://github.com/memo33/sc4-dll-actions) builds `SC4NEON-<tag>-win32.zip`
   (`SC4NEON.dll`, this README, the licenses and `SHA256SUMS.txt`), attests the zip and the DLL, and leaves them in a
@@ -251,13 +269,13 @@ To release, bump `src/version.h`, merge `staging` into `master`, then tag the me
 
 ```sh
 git checkout master && git merge staging && git push origin master
-git tag v0.3.5 && git push origin v0.3.5
+git tag v0.3.6 && git push origin v0.3.6
 ```
 
 Anyone can check a download:
 
 ```sh
-gh attestation verify SC4NEON-v0.3.5-win32.zip --repo UlisseWolf/SC4-Nex-gen-Energy-Operating-System \
+gh attestation verify SC4NEON-v0.3.6-win32.zip --repo UlisseWolf/SC4-Nex-gen-Energy-Operating-System \
   --deny-self-hosted-runners --signer-repo memo33/sc4-dll-actions \
   --signer-digest c7aa3d2d748a9bd52a573a79f1f6ba78dde6f25f
 ```
@@ -277,12 +295,12 @@ Dependabot proposes updates of the actions to `master` once a month.
 ## Repository layout
 
 ```
-src/        DLL sources (director, grid model, rules, enforcement, Lua bindings, log)
+src/        DLL sources (director, grid model, rules, enforcement, query windows, Lua bindings, log)
 lua/        NEON_LUA (reference), NEON_LUA_DLL_ONLY (shipped) and the DLL bridge
 NEON/       sources of the mod's .dat files (see Mod data)
 tests/      Lua/C++ comparison tests and unit tests
 tools/      .dat build and extraction, exemplar audit, script generators and mod-maintenance scripts
-vendor/     gzcom-dll (git submodule) and sc4-resource-loading-hooks headers
+vendor/     gzcom-dll (git submodule), sc4-resource-loading-hooks and sc4-query-ui-hooks headers
 docs/       detailed notes (README.it.md: full Italian documentation and changelog)
 ```
 
@@ -294,8 +312,9 @@ The complete changelog and the open design questions are in [`docs/README.it.md`
 - **RobertaME**: AMPS, the power system NEON is derived from.
 - **SC4SDK contributors**: [gzcom-dll](https://github.com/SC4SDK/gzcom-dll), the GZCOM headers for SimCity 4 DLL
   plugins, from the original SDK by [nsgomez](https://github.com/nsgomez/gzcom-dll).
-- **null 45 (0xC0000054)**: [sc4-resource-loading-hooks](https://github.com/0xC0000054/sc4-resource-loading-hooks)
-  and [sc4-lua-extensions](https://github.com/0xC0000054/sc4-lua-extensions).
+- **null 45 (0xC0000054)**: [sc4-resource-loading-hooks](https://github.com/0xC0000054/sc4-resource-loading-hooks),
+  [sc4-query-ui-hooks](https://github.com/0xC0000054/sc4-query-ui-hooks) and
+  [sc4-lua-extensions](https://github.com/0xC0000054/sc4-lua-extensions).
 - **caspervg**: the GitHub workflows of [sc4-seamless-region](https://github.com/caspervg/sc4-seamless-region);
   **memo33**: the attested release build of [sc4-dll-actions](https://github.com/memo33/sc4-dll-actions).
 
@@ -305,6 +324,6 @@ This project is licensed under the **GNU Lesser General Public License, version 
 
 Third-party code keeps its own license:
 - `vendor/gzcom-dll` (git submodule): LGPL 2.1;
-- `vendor/sc4-resource-loading-hooks`: MIT.
+- `vendor/sc4-resource-loading-hooks` and `vendor/sc4-query-ui-hooks`: MIT.
 
 SimCity 4 is a trademark of Electronic Arts Inc. This project is not affiliated with or endorsed by Electronic Arts.

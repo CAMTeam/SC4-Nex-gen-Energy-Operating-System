@@ -1,10 +1,12 @@
 CQZT1###
 ParentCohort=Key:{0x00000000,0x00000000,0x00000000}
-PropCount=0x00000009
+PropCount=0x0000000B
 0x00000020:{"Exemplar Name"}=String:1:{"Patch NEON: Chicago Union Station Power Plant"}
 0x0062E78A:{"Exemplar Patch Targets"}=Uint32:2:{0x7F7D0785,0xDFCF65CD}
 0x09A44AC9:{"MWh Rating"}=Uint32:0:{0x000004E2}
-0x2A499F85:{"Query exemplar GUID"}=Uint32:0:{0xBB3531C0}
+0x14ED080B:{"Manufacturer Name Key"}=Uint32:3:{0x2026960B,0xBB352500,0xAD0856A9}
+0x295DD526:{"Service Company Name Key"}=Uint32:3:{0x2026960B,0x26350A44,0xD8814525}
+0x2A499F85:{"Query exemplar GUID"}=Uint32:0:{0xBB3530C0}
 0x8A416A99:{"User Visible Name Key"}=Uint32:3:{0x2026960B,0x6A231EA4,0xBB3521C0}
 0xAA1DD396:{"OccupantGroups"}=Uint32:5:{0x00001004,0x00001400,0xBB3501C0,0x1946409F,0x18E64EA5}
 0xAA1DD399:{"Building Submenus"}=Uint32:0:{0xA11C9DB6}

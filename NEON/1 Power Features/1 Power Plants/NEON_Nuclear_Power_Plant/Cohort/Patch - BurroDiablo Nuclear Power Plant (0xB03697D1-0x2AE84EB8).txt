@@ -1,9 +1,11 @@
 CQZT1###
 ParentCohort=Key:{0x00000000,0x00000000,0x00000000}
-PropCount=0x00000006
+PropCount=0x00000008
 0x00000020:{"Exemplar Name"}=String:1:{"Patch NEON: BurroDiablo Nuclear Power Plant"}
 0x0062E78A:{"Exemplar Patch Targets"}=Uint32:2:{0x13AA0372,0x542CA54B}
-0x2A499F85:{"Query exemplar GUID"}=Uint32:0:{0xBB353080}
+0x14ED080B:{"Manufacturer Name Key"}=Uint32:3:{0x2026960B,0xBB352500,0x95157B10}
+0x295DD526:{"Service Company Name Key"}=Uint32:3:{0x2026960B,0xBB352500,0x95157B10}
+0x2A499F85:{"Query exemplar GUID"}=Uint32:0:{0xBB3530C0}
 0x8A416A99:{"User Visible Name Key"}=Uint32:3:{0x2026960B,0x6A231EA4,0xBB352080}
 0xAA1DD396:{"OccupantGroups"}=Uint32:8:{0x00001004,0x00001400,0x00001403,0x00001928,0xA945A10D,0xB5C00EF1,0xBB350080,0x18E64EA5}
 0xEA3209F8:{"Conditional Building"}=Bool:0:{True}

@@ -1,9 +1,11 @@
 CQZT1###
 ParentCohort=Key:{0x00000000,0x00000000,0x00000000}
-PropCount=0x00000007
+PropCount=0x00000009
 0x00000020:{"Exemplar Name"}=String:1:{"Patch NEON: SM2 Power Transformer 2"}
 0x0062E78A:{"Exemplar Patch Targets"}=Uint32:2:{0x7CC07882,0x47861174}
-0x2A499F85:{"Query exemplar GUID"}=Uint32:0:{0xBB353038}
+0x14ED080B:{"Manufacturer Name Key"}=Uint32:3:{0x2026960B,0xBB352500,0xD1E96405}
+0x295DD526:{"Service Company Name Key"}=Uint32:3:{0x2026960B,0xBB352500,0x21011F4A}
+0x2A499F85:{"Query exemplar GUID"}=Uint32:0:{0xBB353030}
 0x8A416A99:{"User Visible Name Key"}=Uint32:3:{0x2026960B,0x6A231EA4,0xBB352038}
 0xAA1DD396:{"OccupantGroups"}=Uint32:3:{0x00001004,0x00001400,0xBB350038}
 0xAA1DD399:{"Building Submenus"}=Uint32:0:{0xEF2C3770}

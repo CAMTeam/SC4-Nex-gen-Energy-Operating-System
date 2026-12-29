@@ -242,6 +242,48 @@ void NeonGridModel::RemoveBuilding(uintptr_t key)
 	}
 }
 
+const NeonBuildingRecord* NeonGridModel::FindBuilding(uintptr_t key) const
+{
+	const auto it = buildings.find(key);
+	return it == buildings.end() ? nullptr : &it->second;
+}
+
+// Production of a plant before the correction for the real production of the city: its rating, except for the
+// waste-to-energy plants, which share the garbage actually burned.
+double NeonGridModel::CurrentMwh(const NeonBuildingRecord& r, double garbageToEnergy) const
+{
+	bool isWaste = Has(r, NeonIds::kOgWasteToEnergy);
+	for (uint32_t og : EffectiveGroups(r)) isWaste = isWaste || WasteToEnergyGroups().count(og) != 0;
+	if (!isWaste) return r.mwh;
+	double large = 0, small = 0;
+	TryGetValue("L_WASTE_MAX_POWER", large);
+	TryGetValue("S_WASTE_MAX_POWER", small);
+	return LuaRound(r.mwh / std::max(large + small, 1.0) * garbageToEnergy * 0.1);
+}
+
+bool NeonGridModel::QueriedPlant(uintptr_t key, PlantPower& power) const
+{
+	const NeonBuildingRecord* const r = FindBuilding(key);
+	if (!r) return false;
+	const double mwh = CurrentMwh(*r, lastInputs.garbageToEnergy);
+
+	std::string x;
+	switch (r->loadClass != NeonLoadClass::None ? r->loadClass : DefaultLoadClass(*r))
+	{
+	case NeonLoadClass::Intermediate: x = "I"; break;
+	case NeonLoadClass::Base:         x = "B"; break;
+	case NeonLoadClass::Peak:         x = "P"; break;
+	case NeonLoadClass::None:         power = { std::floor(mwh), 0 }; return true; // no share of the grid
+	}
+	double deviation = 0, supported = 0, percent = 0;
+	TryGetValue("DEV_" + x + "_POWER", deviation);
+	TryGetValue("SUP_GEN_" + x + "_POWER", supported);
+	TryGetValue(x + "_PERCENT", percent);
+	const double output = mwh * (1 + deviation / std::max(supported, 1.0));
+	power = { std::floor(output), std::floor(output * percent) };
+	return true;
+}
+
 std::vector<NeonGridModel::GroupRating> NeonGridModel::GroupRatings() const
 {
 	std::vector<GroupRating> result;
@@ -507,7 +549,6 @@ void NeonGridModel::Compute(const NeonGridInputs& in)
 	// ---- 7. Supported generation by load class. NEON rule: the class written in the exemplar decides.
 	//      Buildings without a class fall back to the Lua grouping (and are reported by the exemplar check).
 	{
-		const double wasteMax = std::max(get("L_WASTE_MAX_POWER") + get("S_WASTE_MAX_POWER"), 1.0);
 		double sup[4] = {};
 		for (const auto& [key, r] : buildings)
 		{
@@ -517,11 +558,7 @@ void NeonGridModel::Compute(const NeonGridInputs& in)
 			const uint32_t v = VirtualLegacyGroup(r);
 			if (v == 0xBB350040 || v == 0xBB350120 || v == 0xBB350030 || v == 0xBB350022 || v == 0xBB350140) continue;
 
-			double mwh = r.mwh;
-			bool isWaste = Has(r, NeonIds::kOgWasteToEnergy);
-			for (uint32_t og : EffectiveGroups(r)) isWaste = isWaste || WasteToEnergyGroups().count(og) != 0;
-			if (isWaste) mwh = LuaRound(r.mwh / wasteMax * in.garbageToEnergy * 0.1);
-			sup[static_cast<int>(c)] += mwh;
+			sup[static_cast<int>(c)] += CurrentMwh(r, in.garbageToEnergy);
 		}
 		set("SUP_GEN_I_POWER", sup[static_cast<int>(NeonLoadClass::Intermediate)]);
 		set("SUP_GEN_B_POWER", sup[static_cast<int>(NeonLoadClass::Base)]);
