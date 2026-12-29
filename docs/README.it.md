@@ -1,11 +1,11 @@
 # SC4NEON.dll — scheletro della DLL per NEON
 
-Versione 0.3.4 · 25 ottobre 2026 · da compilare e provare in gioco
+Versione 0.3.5 · 29 dicembre 2026 · da compilare e provare in gioco
 
 La DLL sposta in C++ i calcoli di `run_grid_balance_variables()` di NEON_LUA. I reward restano in Lua.
 Sui 300 casi di prova casuali la versione C++ dà gli stessi ~237 valori della versione Lua originale
 (tutti i campi di `grid_logic_var` e `power_company_buildings` e i sei valori di ritorno T, D, X, I, B, P).
-L'unica differenza voluta riguarda la geotermia (vedi "Differenze rispetto al Lua").
+Le differenze volute (geotermia, maree, microonde, centrali speciali, pile delle batterie) sono spiegate più sotto (vedi "Differenze rispetto al Lua").
 
 ## Cosa fa
 
@@ -66,6 +66,7 @@ Tutto il necessario è nella cartella: il gzcom-dll di [SC4SDK](https://github.c
 | Ponte Lua, 40 città, senza DLL e con DLL | `python tests/bridge_test.py <originale> lua/NEON_LUA.txt <model_driver>` | 0 differenze in entrambi i casi |
 | Versione solo DLL, 100 città con DLL; senza DLL; 71 condizioni dei reward e tutti i trigger, con e senza DLL | `python tests/dll_only_test.py <originale> lua/NEON_LUA.txt lua/NEON_LUA_DLL_ONLY.txt <model_driver>` | 0 differenze; senza DLL restituisce 0 e nessun errore |
 | Regole degli exemplar | `tests/rules_test.cpp` | passa |
+| Centrali speciali e pile delle batterie | `g++ -std=c++20 -Isrc tests/grid_model_test.cpp src/NeonGridModel.cpp src/NeonRules.cpp -o grid_model_test && ./grid_model_test` | passa |
 | Controllo sintattico dei sorgenti DLL sugli header gzcom-dll (tranne `NeonLog.cpp`, che richiede Windows.h) | clang `-fsyntax-only` | nessun errore |
 
 I test si lanciano dalla cartella del progetto e usano `lupa` (`pip install lupa`). `model_driver` si compila con qualunque compilatore C++20: `g++ -std=c++20 tests/model_driver.cpp src/NeonGridModel.cpp -o model_driver`.
@@ -86,6 +87,8 @@ Sul file CAM allegato segnala la classe di carico mancante su tutte le 8 central
 
 - **Geotermia**: nel Lua `LARGE_GEO_RATING`, `L_GEOTHERMAL_POWER` e `S_GEOTHERMAL_POWER` valevano sempre 0, quindi l'ufficio mostrava 0 MWh e 0 kVA per le centrali geotermiche. La DLL li calcola dai gruppi geotermici.
 - **Tidal e Microwave**: il Lua non ha gruppi vecchi per loro. La DLL conta gli edifici con il gruppo NEON Tidal (0xF0D606AC) o Microwave (0x0CED62DC) e ne riempie conteggi, kVA e MWh.
+- **Centrali speciali** (monumenti, tecnologia immaginaria): nel Lua i loro conteggi valevano sempre 0. La DLL conta gli edifici con il gruppo NEON Special (0xC5EBA686) secondo la classe di carico e la grandezza (grandi da 8.000 MWh). Ora caricano le stazioni di trasmissione e distribuzione come le altre centrali: una città che ne ha già può avere meno capacità libera e limiti di rete diversi. Una centrale Special senza classe non viene contata (prima della 0.3.5 era una centrale non supportata). Se l'edificio ha anche un gruppo vecchio, un combustibile, Generators o Power Storage, vale quello. Non ancora provato in gioco.
+- **Pile delle batterie**: un lotto senza gruppo vecchio contava sempre 8 pile. Ora la DLL le calcola dalla capacità (MWh Rating), 1 pila ogni 1,88 MWh: il valore che dà le pile dei quattro lotti SM2 Tesla (15, 30, 76 e 300 MWh per 8, 16, 40 e 160 pile). Senza MWh Rating le pile sono 0. I lotti con un gruppo vecchio mantengono le pile della tabella del Lua. Non ancora provato in gioco.
 - **Rating**: il Lua usava i valori delle tabelle; la DLL usa quelli dell'exemplar (dopo le patch) e ricorre alle tabelle solo se l'exemplar non li ha. Con la versione solo DLL, `neon.export` scrive anche in `kva_rating` / `mwh_rating` i valori medi dei lotti presenti in città, così le schermate mostrano i valori veri del lotto.
 
 ## Sorgenti dei file .dat
@@ -145,6 +148,7 @@ Prova del calcolo: `tests/enforcement_test.cpp`.
 ## Correzioni
 
 - **NEON_LUA (25 ott 2026)** – le 69 reward di NEON sono consegnate dal consigliere delle Utilità invece che dall'Urbanista: nuova funzione `create_reward_utilities` (come `create_reward_cityplanning` di Maxis, con il tipo di consiglio UTILITIES), definita solo se un'altra mod non la definisce già.
+- **0.3.5** – centrali speciali: gruppo NEON Special (0xC5EBA686) contato per classe di carico e grandezza, e controllato come le altre centrali (classe, MWh, kVA). Pile delle batterie senza gruppo vecchio calcolate dalla capacità. Nuovo test `tests/grid_model_test.cpp`.
 - **0.3.4** – condizioni originali delle centrali Maxis. CAM Electric Generator (55FDAF8F/561E640A, CAM_Maxis_Building_Extended.dat): generatore a gas NEON, Peak, 800 MWh / 2.000 kVA, gruppo BB350101 (generatori a gas #2) e finestra BB353101; sempre disponibile.
 - **0.3.3** – un edificio senza gruppi NEON conta come "centrale non supportata" solo se ha anche il tipo di centrale Maxis (0x27812853): parchi o landmark con 1 MWh di "power produced" non finiscono più nell'ufficio. Il log scrive "large/small" solo per le centrali.
 - **0.3.2** – ogni 10 secondi di gioco (al primo `neon.update`) la DLL ricontrolla gli edifici della città e corregge il conteggio se ha perso un messaggio "occupant inserted/removed" (lo scrive nel log come "Resync"). La capacità dell'infrastruttura nei limiti della rete non viene più ingrandita quando il gioco produce più energia delle centrali contate da NEON.

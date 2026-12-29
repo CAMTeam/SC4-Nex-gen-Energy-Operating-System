@@ -37,6 +37,7 @@ namespace NeonIds
 	constexpr uint32_t kOgHydro               = 0x8765D979;
 	constexpr uint32_t kOgWind                = 0xC78E0054;
 	constexpr uint32_t kOgGenerators          = 0xB075C142;
+	constexpr uint32_t kOgSpecial             = 0xC5EBA686; // plants without a fuel: monuments, imaginary technology
 	constexpr uint32_t kOgAuxiliary           = 0x7AB34F1B;
 	constexpr uint32_t kOgPowerStorage        = 0x861A7248;
 	constexpr uint32_t kOgHvTransformers      = 0xED378A8E;

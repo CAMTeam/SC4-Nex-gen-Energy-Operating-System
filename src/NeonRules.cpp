@@ -12,7 +12,7 @@ namespace
 		kOgCoal, kOgOil, kOgBiomass, kOgNaturalGas, kOgFission, kOgFusion, kOgGeothermal,
 		kOgSolar, kOgMicrowave, kOgTidal, kOgWasteToEnergy, kOgHydro, kOgWind };
 	constexpr uint32_t kOtherNeonGroups[] = {
-		kOgGenerators, kOgAuxiliary, kOgPowerStorage, kOgHvTransformers, kOgMvTransformers, kOgLvTransformers,
+		kOgGenerators, kOgSpecial, kOgAuxiliary, kOgPowerStorage, kOgHvTransformers, kOgMvTransformers, kOgLvTransformers,
 		kOgIntermediate, kOgBaseLoad, kOgPeak };
 
 	bool Contains(const std::vector<uint32_t>& v, uint32_t og) { return std::find(v.begin(), v.end(), og) != v.end(); }
@@ -47,7 +47,7 @@ bool NeonRules::IsGeneratingPlant(const std::vector<uint32_t>& groups)
 	const bool equipment = Contains(groups, kOgPowerStorage) || Contains(groups, kOgHvTransformers)
 		|| Contains(groups, kOgMvTransformers) || Contains(groups, kOgLvTransformers) || Contains(groups, kOgAuxiliary);
 	if (equipment) return false;
-	return Contains(groups, kOgGenerators) || std::any_of(groups.begin(), groups.end(), IsGenerationFuel);
+	return Contains(groups, kOgGenerators) || Contains(groups, kOgSpecial) || std::any_of(groups.begin(), groups.end(), IsGenerationFuel);
 }
 
 NeonLoadClass NeonRules::LoadClassFromGroups(const std::vector<uint32_t>& groups, int& classGroupCount)
