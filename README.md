@@ -182,9 +182,14 @@ g++ -std=c++20 tests/model_driver.cpp src/NeonGridModel.cpp -o model_driver
 - **Geothermal plants** now report their MWh and kVA; in the Lua they were always 0.
 - **Tidal and microwave plants** are counted through their NEON groups.
 - **Special plants** (monuments, imaginary technology) are counted through the NEON Special group (0xC5EBA686), under
-  their load class and size (large from 8,000 MWh). In the Lua they were always 0. *Not yet tested in game.*
-- **Battery stacks** of a lot without a legacy group come from its MWh Rating, 1 stack for 1.875 MWh as in the four SM2
-  Tesla lots. The lots with a legacy group keep the stacks of the Lua table. *Not yet tested in game.*
+  their load class and size (large from 8,000 MWh). In the Lua these counts were always 0. *Not yet tested in game.*
+  - They now load the transmission and distribution stations like every other plant, so a city that already has them
+    can see less spare capacity and other enforcement limits.
+  - One without a load class is not counted (before 0.3.5 it was an unsupported plant).
+  - A legacy or fuel group, Generators or Power Storage on the same building comes first.
+- **Battery stacks** of a lot without a legacy group come from its MWh Rating, 1 stack for 1.88 MWh, which gives the
+  stacks of the four SM2 Tesla lots. Before 0.3.5 they were always 8; without an MWh Rating they are 0. The lots with a
+  legacy group keep the stacks of the Lua table. *Not yet tested in game.*
 - **Ratings** come from the patched exemplars rather than the hard-coded tables.
 
 ## Releases

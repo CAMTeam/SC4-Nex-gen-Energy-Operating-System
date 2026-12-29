@@ -23,7 +23,7 @@ namespace NeonRules
 	bool IsNeonGroup(uint32_t og);
 	bool IsGenerationFuel(uint32_t og);           // Coal ... Wind (not equipment, not generators)
 	bool HasAnyNeonGroup(const std::vector<uint32_t>& groups);
-	bool IsGeneratingPlant(const std::vector<uint32_t>& groups); // NEON fuel group or Generators group
+	bool IsGeneratingPlant(const std::vector<uint32_t>& groups); // NEON fuel, Generators or Special group
 	NeonLoadClass LoadClassFromGroups(const std::vector<uint32_t>& groups, int& classGroupCount);
 
 	// Values the DLL writes into a generating plant's exemplar when they are missing:

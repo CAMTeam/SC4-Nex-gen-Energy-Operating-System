@@ -64,10 +64,15 @@ namespace
 			Check("special " + x + " small count", value("SMALL_SPECIAL_" + x + "_COUNT"), 1);
 			Check("special " + x + " large kVA", value("LARGE_SPECIAL_" + x + "_RATING"), 50000);
 			Check("special " + x + " small kVA", value("SMALL_SPECIAL_" + x + "_RATING"), 2500);
+			Check("special " + x + " large MWh", value("L_SPECIAL_" + x + "_POWER"), 20000);
+			Check("special " + x + " small MWh", value("S_SPECIAL_" + x + "_POWER"), 1000);
 			Check("special " + x + " MWh", value("D_SPECIAL_" + x + "_POWER"), 21000);
+			Check("special " + x + " in the large plants of the class", value("LARGE_" + x + "_POWER"), 20000);
+			Check("special " + x + " in the small plants of the class", value("SMALL_" + x + "_POWER"), 1000);
 			Check("special " + x + " in the class count", value(c.largeCount) + value(c.smallCount), 2);
 			Check("special " + x + " generation of the class", value("GEN_" + x + "_POWER"), 21000);
 			Check("special " + x + " load on the transmission stations", value("LARGE_PLANTS_RATING"), 50000);
+			Check("special " + x + " load on the distribution substations", value("SMALL_PLANTS_RATING"), 2500);
 			Check("special " + x + " in the total", value("TOTAL_POWER_COUNT"), 2);
 			for (const char* other : { "I", "B", "P" })
 			{
@@ -83,6 +88,22 @@ namespace
 		city.Update(0);
 		Check("demolished, without class or with a fuel: not special", city["LARGE_SPECIAL_B_COUNT"], 0);
 		Check("a special plant with a fuel group counts as that fuel", city["LARGE_COAL_COUNT"], 1);
+
+		City mixed;
+		mixed.Add({ kOgSpecial, kOgTidal, kOgIntermediate }, 20000);
+		mixed.Add({ kOgSpecial, 0xBB3500C0, kOgBaseLoad }, 20000);
+		mixed.Update(0);
+		Check("special and tidal counts as tidal", mixed["LARGE_TIDAL_COUNT"], 1);
+		Check("special and tidal is not special", mixed["LARGE_SPECIAL_I_COUNT"], 0);
+		Check("special with a legacy coal group counts as coal", mixed["LARGE_COAL_COUNT"], 1);
+		Check("special with a legacy coal group is not special", mixed["LARGE_SPECIAL_B_COUNT"], 0);
+
+		City threshold;
+		threshold.Add({ kOgSpecial, kOgBaseLoad }, 7999);
+		threshold.Add({ kOgSpecial, kOgBaseLoad }, 8000);
+		threshold.Update(0);
+		Check("7,999 MWh is a small plant", threshold["S_SPECIAL_B_POWER"], 7999);
+		Check("8,000 MWh is a large plant", threshold["L_SPECIAL_B_POWER"], 8000);
 	}
 
 	void TestSpecialRules()
@@ -101,12 +122,21 @@ namespace
 		const uintptr_t removed = city.Add({ kOgPowerStorage }, 300);
 		city.Add({ kOgPowerStorage }, 150);
 		city.Update(0);
-		Check("stacks from the capacity (450 MWh)", city["BATTERY_COUNT"], 240);
+		Check("stacks from the capacity (300 and 150 MWh)", city["BATTERY_COUNT"], 160 + 80);
 		Check("battery lots", city["BATTERY_LOT_COUNT"], 2);
 		Check("battery capacity", city["BATTERY_P_POWER"], 450);
 		city.model.RemoveBuilding(removed);
 		city.Update(0);
 		Check("stacks after a demolition", city["BATTERY_COUNT"], 80);
+
+		struct Lot { double mwh, stacks; };
+		for (const Lot& lot : { Lot{ 15, 8 }, Lot{ 30, 16 }, Lot{ 76, 40 }, Lot{ 300, 160 }, Lot{ 0, 0 } })
+		{
+			City single;
+			single.Add({ kOgPowerStorage }, lot.mwh);
+			single.Update(0);
+			Check("stacks of a battery of " + std::to_string(static_cast<int>(lot.mwh)) + " MWh", single["BATTERY_COUNT"], lot.stacks);
+		}
 
 		City tesla; // the four SM2 lots keep the stacks of their legacy group, whatever their capacity
 		for (uint32_t group : { 0xBB350040u, 0xBB350041u, 0xBB350042u, 0xBB350043u }) tesla.Add({ kOgPowerStorage, group }, 1000);

@@ -117,9 +117,10 @@ namespace
 
 	double LuaRound(double v) { return std::floor(v + 0.5); }
 
-	// Capacity of one battery stack, from the four SM2 Tesla Power Storage lots of the original Lua tables
-	// (0xBB350040-0xBB350043: 15, 30, 76 and 300 MWh for 8, 16, 40 and 160 stacks).
-	constexpr double kMwhPerBatteryStack = 15.0 / 8.0;
+	// Capacity of one battery stack. The four SM2 Tesla Power Storage lots of the original Lua tables
+	// (0xBB350040-0xBB350043) have 15, 30, 76 and 300 MWh for 8, 16, 40 and 160 stacks, 1.875 or 1.9 MWh each:
+	// 1.88 gives the stacks of all four after rounding.
+	constexpr double kMwhPerBatteryStack = 1.88;
 
 	// Battery stacks of a building counted under `group`: the Lua table for a legacy group, else from its capacity.
 	double BatteryStacks(const NeonBuildingRecord& r, uint32_t group)
