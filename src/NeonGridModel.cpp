@@ -116,6 +116,21 @@ namespace
 	}
 
 	double LuaRound(double v) { return std::floor(v + 0.5); }
+
+	// Capacity of one battery stack, from the four SM2 Tesla Power Storage lots of the original Lua tables
+	// (0xBB350040-0xBB350043: 15, 30, 76 and 300 MWh for 8, 16, 40 and 160 stacks).
+	constexpr double kMwhPerBatteryStack = 15.0 / 8.0;
+
+	// Battery stacks of a building counted under `group`: the Lua table for a legacy group, else from its capacity.
+	double BatteryStacks(const NeonBuildingRecord& r, uint32_t group)
+	{
+		if (Has(r, group))
+		{
+			const auto it = LegacyValues().find(group);
+			return it == LegacyValues().end() ? 0.0 : it->second.stacks;
+		}
+		return Has(r, NeonIds::kOgPowerStorage) ? LuaRound(r.mwh / kMwhPerBatteryStack) : 0.0;
+	}
 }
 
 NeonGridModel::NeonGridModel()
@@ -203,6 +218,7 @@ void NeonGridModel::AddToTotals(const NeonBuildingRecord& r, int sign)
 		t.count += sign;
 		t.kva += sign * r.kva;
 		t.mwh += sign * r.mwh;
+		t.stacks += sign * BatteryStacks(r, og);
 	}
 }
 
@@ -322,12 +338,7 @@ void NeonGridModel::Compute(const NeonGridInputs& in)
 			case NeonSumKind::Count:  v += t.count; break;
 			case NeonSumKind::Rating: v += t.kva; break;
 			case NeonSumKind::Power:  v += t.mwh; break;
-			case NeonSumKind::Stacks:
-			{
-				auto it = LegacyValues().find(og);
-				v += t.count * (it == LegacyValues().end() ? 0.0 : it->second.stacks);
-				break;
-			}
+			case NeonSumKind::Stacks: v += t.stacks; break;
 			}
 		}
 		const std::string_view extra = s.extra;
@@ -388,7 +399,7 @@ void NeonGridModel::Compute(const NeonGridInputs& in)
 	//  * Geothermal: the Lua counted the plants but its rating / power names (LARGE_GEO_RATING, L_GEOTHERMAL_POWER ...)
 	//    were always 0. The DLL fills them from the geothermal legacy groups.
 	//  * Tidal and Microwave: no legacy group exists; the DLL counts buildings that carry the NEON fuel group.
-	//  * Special plants: no group exists yet, they stay 0.
+	//  * Special plants: the DLL counts buildings that carry the NEON Special group, under their load class.
 	{
 		auto legacyTotals = [&](const char* countBucket)
 		{
@@ -405,10 +416,12 @@ void NeonGridModel::Compute(const NeonGridInputs& in)
 		set("L_GEO_POWER", lGeo.mwh);        set("S_GEO_POWER", sGeo.mwh);
 
 		GroupTotals tidal[2]{}, micro[2]{};   // [0] large, [1] small
+		GroupTotals special[4][2]{};          // [load class][0 large, 1 small]; class None is not published
 		for (const auto& [key, r] : buildings)
 		{
 			if (!EffectiveGroups(r).empty()) continue;
-			GroupTotals* t = Has(r, NeonIds::kOgTidal) ? tidal : Has(r, NeonIds::kOgMicrowave) ? micro : nullptr;
+			GroupTotals* t = Has(r, NeonIds::kOgTidal) ? tidal : Has(r, NeonIds::kOgMicrowave) ? micro
+				: Has(r, NeonIds::kOgSpecial) ? special[static_cast<int>(r.loadClass)] : nullptr;
 			if (!t) continue;
 			GroupTotals& b = t[r.largePlant ? 0 : 1];
 			b.count++; b.kva += r.kva; b.mwh += r.mwh;
@@ -419,13 +432,22 @@ void NeonGridModel::Compute(const NeonGridInputs& in)
 		set("LARGE_MICRO_COUNT", micro[0].count); set("SMALL_MICRO_COUNT", micro[1].count);
 		set("LARGE_MICRO_RATING", micro[0].kva);  set("SMALL_MICRO_RATING", micro[1].kva);
 		set("L_MICRO_POWER", micro[0].mwh);       set("S_MICRO_POWER", micro[1].mwh);
+
+		const auto& specialI = special[static_cast<int>(NeonLoadClass::Intermediate)];
+		const auto& specialB = special[static_cast<int>(NeonLoadClass::Base)];
+		const auto& specialP = special[static_cast<int>(NeonLoadClass::Peak)];
+		set("LARGE_SPECIAL_I_COUNT", specialI[0].count); set("SMALL_SPECIAL_I_COUNT", specialI[1].count);
+		set("LARGE_SPECIAL_B_COUNT", specialB[0].count); set("SMALL_SPECIAL_B_COUNT", specialB[1].count);
+		set("LARGE_SPECIAL_P_COUNT", specialP[0].count); set("SMALL_SPECIAL_P_COUNT", specialP[1].count);
+		set("LARGE_SPECIAL_I_RATING", specialI[0].kva);  set("SMALL_SPECIAL_I_RATING", specialI[1].kva);
+		set("LARGE_SPECIAL_B_RATING", specialB[0].kva);  set("SMALL_SPECIAL_B_RATING", specialB[1].kva);
+		set("LARGE_SPECIAL_P_RATING", specialP[0].kva);  set("SMALL_SPECIAL_P_RATING", specialP[1].kva);
+		set("L_SPECIAL_I_POWER", specialI[0].mwh);       set("S_SPECIAL_I_POWER", specialI[1].mwh);
+		set("L_SPECIAL_B_POWER", specialB[0].mwh);       set("S_SPECIAL_B_POWER", specialB[1].mwh);
+		set("L_SPECIAL_P_POWER", specialP[0].mwh);       set("S_SPECIAL_P_POWER", specialP[1].mwh);
 	}
-	for (const char* z : { "LARGE_SPECIAL_I_COUNT", "LARGE_SPECIAL_B_COUNT", "LARGE_SPECIAL_P_COUNT", "SMALL_SPECIAL_I_COUNT",
-		"SMALL_SPECIAL_B_COUNT", "SMALL_SPECIAL_P_COUNT", "LARGE_SPECIAL_I_RATING", "LARGE_SPECIAL_B_RATING",
-		"LARGE_SPECIAL_P_RATING", "SMALL_SPECIAL_I_RATING", "SMALL_SPECIAL_B_RATING", "SMALL_SPECIAL_P_RATING",
-		"L_SPECIAL_I_POWER", "L_SPECIAL_B_POWER", "L_SPECIAL_P_POWER", "S_SPECIAL_I_POWER", "S_SPECIAL_B_POWER", "S_SPECIAL_P_POWER",
-		// declared in the Lua grid_logic_var table but never assigned by the Lua (spelling variants)
-		"LARGE_FISSION_RATING", "SMALL_FISSION_RATING", "LARGE_NAT_GAS_RATING", "SMALL_NAT_GAS_RATING" })
+	// Declared in the Lua grid_logic_var table but never assigned by the Lua (spelling variants).
+	for (const char* z : { "LARGE_FISSION_RATING", "SMALL_FISSION_RATING", "LARGE_NAT_GAS_RATING", "SMALL_NAT_GAS_RATING" })
 	{
 		set(z, 0);
 	}

@@ -72,6 +72,11 @@ jobs:
           g++ -std=c++20 -Isrc tests/rules_test.cpp src/NeonRules.cpp src/NeonGridModel.cpp -o rules_test
           ./rules_test
 
+      - name: Special plants and battery stacks
+        run: |
+          g++ -std=c++20 -Isrc tests/grid_model_test.cpp src/NeonGridModel.cpp src/NeonRules.cpp -o grid_model_test
+          ./grid_model_test
+
       - name: Grid enforcement
         # Prints the results without checking them: it only fails if it does not build or crashes.
         run: |

@@ -14,7 +14,8 @@ import dbpf
 
 FUEL = {0x1946409F: 'Coal', 0xD6B169D9: 'Oil', 0x36CA5093: 'Biomass', 0x5512235E: 'Natural Gas', 0xA945A10D: 'Fission',
         0xB680D7E0: 'Fusion', 0x1F221780: 'Geothermal', 0x7134683C: 'Solar', 0x0CED62DC: 'Microwave', 0xF0D606AC: 'Tidal',
-        0xEC9175AA: 'Waste to Energy', 0x8765D979: 'Hydro', 0xC78E0054: 'Wind', 0xB075C142: 'Generators'}
+        0xEC9175AA: 'Waste to Energy', 0x8765D979: 'Hydro', 0xC78E0054: 'Wind', 0xB075C142: 'Generators',
+        0xC5EBA686: 'Special'}
 EQUIPMENT = {0x861A7248, 0xED378A8E, 0x1B823F5A, 0x215395E9, 0x7AB34F1B}
 CLASSES = {0x18E64EA5: 'Base Load', 0x0BADB9AC: 'Intermediate', 0x7283DCD7: 'Peak'}
 KVA_PER_MWH = 2.5

@@ -2,7 +2,7 @@
 
 [![Build](https://github.com/UlisseWolf/SC4-Nex-gen-Energy-Operating-System/actions/workflows/build.yml/badge.svg?branch=master)](https://github.com/UlisseWolf/SC4-Nex-gen-Energy-Operating-System/actions/workflows/build.yml)
 [![License: LGPL v2.1](https://img.shields.io/badge/License-LGPL_v2.1-blue.svg)](LICENSE)
-![Version](https://img.shields.io/badge/version-0.3.4-informational)
+![Version](https://img.shields.io/badge/version-0.3.5-informational)
 ![Game](https://img.shields.io/badge/SimCity_4-1.1.641-success)
 ![Platform](https://img.shields.io/badge/platform-Windows_x86-lightgrey)
 
@@ -11,7 +11,7 @@
 It moves NEON's grid simulation out of Lua and into C++, checks power-plant exemplars as the game loads them, and
 can make the game actually deliver only the power that the NEON grid is able to carry.
 
-> **Status:** source release, version 0.3.4. The model is verified against the original Lua outside the game (see
+> **Status:** source release, version 0.3.5. The model is verified against the original Lua outside the game (see
 > [Testing](#testing)); building with MSVC and in-game testing are the next steps.
 
 ---
@@ -175,11 +175,16 @@ g++ -std=c++20 tests/model_driver.cpp src/NeonGridModel.cpp -o model_driver
 | `tests/bridge_test.py`: Lua bridge, 40 cities, with and without the DLL | 0 differences |
 | `tests/dll_only_test.py`: DLL-only script, 100 cities, the 69 reward conditions and all triggers | 0 differences, no errors without the DLL |
 | `tests/rules_test.cpp`: exemplar rules | pass |
+| `tests/grid_model_test.cpp`: special plants and battery stacks | pass |
 | `tests/enforcement_test.cpp`: grid enforcement calculation | pass |
 
 **Intended differences from the Lua:**
 - **Geothermal plants** now report their MWh and kVA; in the Lua they were always 0.
 - **Tidal and microwave plants** are counted through their NEON groups.
+- **Special plants** (monuments, imaginary technology) are counted through the NEON Special group (0xC5EBA686), under
+  their load class and size (large from 8,000 MWh). In the Lua they were always 0. *Not yet tested in game.*
+- **Battery stacks** of a lot without a legacy group come from its MWh Rating, 1 stack for 1.875 MWh as in the four SM2
+  Tesla lots. The lots with a legacy group keep the stacks of the Lua table. *Not yet tested in game.*
 - **Ratings** come from the patched exemplars rather than the hard-coded tables.
 
 ## Releases
@@ -196,7 +201,7 @@ updates of the actions. The workflows in `.github/workflows`:
   description) or AI co-author trailer is in the description or the commits, and no SC4 package file (`.dat`,
   `.SC4Lot`, `.SC4Desc`, `.SC4Model`) is added or changed. Contributors and coding agents follow
   [`AGENTS.md`](AGENTS.md).
-- `release.yml` runs for a `vMAJOR.MINOR.PATCH` tag (or `v0.3.4-rc.1` for a prerelease). It refuses tags on commits
+- `release.yml` runs for a `vMAJOR.MINOR.PATCH` tag (or `v0.3.5-rc.1` for a prerelease). It refuses tags on commits
   that are not in `master` and tags that do not match `NEON_DLL_VERSION_STR` in `src/version.h`. Then the reusable
   workflow of [sc4-dll-actions](https://github.com/memo33/sc4-dll-actions) builds `SC4NEON-<tag>-win32.zip`
   (`SC4NEON.dll`, this README, the licenses and `SHA256SUMS.txt`), attests the zip and the DLL, and leaves them in a
@@ -206,13 +211,13 @@ To release, bump `src/version.h`, merge `staging` into `master`, then tag the me
 
 ```sh
 git checkout master && git merge staging && git push origin master
-git tag v0.3.4 && git push origin v0.3.4
+git tag v0.3.5 && git push origin v0.3.5
 ```
 
 Anyone can check a download:
 
 ```sh
-gh attestation verify SC4NEON-v0.3.4-win32.zip --repo UlisseWolf/SC4-Nex-gen-Energy-Operating-System \
+gh attestation verify SC4NEON-v0.3.5-win32.zip --repo UlisseWolf/SC4-Nex-gen-Energy-Operating-System \
   --deny-self-hosted-runners --signer-repo memo33/sc4-dll-actions \
   --signer-digest c7aa3d2d748a9bd52a573a79f1f6ba78dde6f25f
 ```

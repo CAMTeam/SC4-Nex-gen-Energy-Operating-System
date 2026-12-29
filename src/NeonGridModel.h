@@ -80,7 +80,7 @@ public:
 	static bool LegacyFallback(uint32_t group, double& kva, double& mwh);
 
 private:
-	struct GroupTotals { uint32_t count = 0; double kva = 0; double mwh = 0; };
+	struct GroupTotals { uint32_t count = 0; double kva = 0; double mwh = 0; double stacks = 0; };
 
 	void AddToTotals(const NeonBuildingRecord& record, int sign);
 	void Compute(const NeonGridInputs& in);
