@@ -15,6 +15,7 @@
     <ClCompile Include="src\NeonGridModel.cpp"><Filter>NEON</Filter></ClCompile>
     <ClCompile Include="src\NeonLog.cpp"><Filter>NEON</Filter></ClCompile>
     <ClCompile Include="src\NeonLua.cpp"><Filter>NEON</Filter></ClCompile>
+    <ClCompile Include="src\NeonQuery.cpp"><Filter>NEON</Filter></ClCompile>
     <ClCompile Include="src\NeonRules.cpp"><Filter>NEON</Filter></ClCompile>
     <ClCompile Include="vendor\gzcom-dll\gzcom-dll\src\cRZBaseString.cpp"><Filter>gzcom-dll</Filter></ClCompile>
     <ClCompile Include="vendor\gzcom-dll\gzcom-dll\src\cRZBaseVariant.cpp"><Filter>gzcom-dll</Filter></ClCompile>
@@ -22,6 +23,7 @@
     <ClCompile Include="vendor\gzcom-dll\gzcom-dll\src\SC4String.cpp"><Filter>gzcom-dll</Filter></ClCompile>
     <ClCompile Include="vendor\gzcom-dll\gzcom-dll\src\SCLuaUtil.cpp"><Filter>gzcom-dll</Filter></ClCompile>
     <ClCompile Include="vendor\gzcom-dll\gzcom-dll\src\SCPropertyUtil.cpp"><Filter>gzcom-dll</Filter></ClCompile>
+    <ClCompile Include="vendor\gzcom-dll\gzcom-dll\src\StringResourceManager.cpp"><Filter>gzcom-dll</Filter></ClCompile>
     <ClCompile Include="vendor\gzcom-dll\gzcom-dll\src\STLPORTCharString.cpp"><Filter>gzcom-dll</Filter></ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -30,6 +32,8 @@
     <ClInclude Include="src\NeonIds.h"><Filter>NEON</Filter></ClInclude>
     <ClInclude Include="src\NeonLog.h"><Filter>NEON</Filter></ClInclude>
     <ClInclude Include="src\NeonLua.h"><Filter>NEON</Filter></ClInclude>
+    <ClInclude Include="src\NeonQuery.h"><Filter>NEON</Filter></ClInclude>
+    <ClInclude Include="src\NeonQueryTokens.h"><Filter>NEON</Filter></ClInclude>
     <ClInclude Include="src\NeonRules.h"><Filter>NEON</Filter></ClInclude>
     <ClInclude Include="src\version.h"><Filter>NEON</Filter></ClInclude>
     <None Include="src\NeonLegacyGroups.inc"><Filter>NEON</Filter></None>

@@ -23,6 +23,7 @@ set(SC4NEON_SOURCES
   src/NeonGridModel.cpp
   src/NeonLog.cpp
   src/NeonLua.cpp
+  src/NeonQuery.cpp
   src/NeonRules.cpp
 )
 set(GZCOM_SOURCES
@@ -32,12 +33,14 @@ set(GZCOM_SOURCES
   ${GZCOM}/src/SC4String.cpp
   ${GZCOM}/src/SCLuaUtil.cpp
   ${GZCOM}/src/SCPropertyUtil.cpp
+  ${GZCOM}/src/StringResourceManager.cpp
   ${GZCOM}/src/STLPORTCharString.cpp
 )
 add_library(SC4NEON SHARED ${SC4NEON_SOURCES} ${GZCOM_SOURCES})
 target_include_directories(SC4NEON PRIVATE
   src
   ${GZCOM}/include
+  ${CMAKE_SOURCE_DIR}/vendor/sc4-query-ui-hooks/include
   ${CMAKE_SOURCE_DIR}/vendor/sc4-resource-loading-hooks/include)
 target_compile_definitions(SC4NEON PRIVATE WIN32 _WINDOWS _USRDLL NOMINMAX)
 target_compile_options(SC4NEON PRIVATE /permissive- /utf-8)

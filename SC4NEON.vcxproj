@@ -36,7 +36,7 @@
       <SDLCheck>true</SDLCheck>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>src;vendor\gzcom-dll\gzcom-dll\include;vendor\sc4-resource-loading-hooks\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>src;vendor\gzcom-dll\gzcom-dll\include;vendor\sc4-query-ui-hooks\include;vendor\sc4-resource-loading-hooks\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
     </ClCompile>
@@ -65,6 +65,7 @@
     <ClCompile Include="src\NeonGridModel.cpp" />
     <ClCompile Include="src\NeonLog.cpp" />
     <ClCompile Include="src\NeonLua.cpp" />
+    <ClCompile Include="src\NeonQuery.cpp" />
     <ClCompile Include="src\NeonRules.cpp" />
     <ClCompile Include="vendor\gzcom-dll\gzcom-dll\src\cRZBaseString.cpp">
       <WarningLevel>TurnOffAllWarnings</WarningLevel>
@@ -84,6 +85,9 @@
     <ClCompile Include="vendor\gzcom-dll\gzcom-dll\src\SCPropertyUtil.cpp">
       <WarningLevel>TurnOffAllWarnings</WarningLevel>
     </ClCompile>
+    <ClCompile Include="vendor\gzcom-dll\gzcom-dll\src\StringResourceManager.cpp">
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
     <ClCompile Include="vendor\gzcom-dll\gzcom-dll\src\STLPORTCharString.cpp">
       <WarningLevel>TurnOffAllWarnings</WarningLevel>
     </ClCompile>
@@ -94,6 +98,8 @@
     <ClInclude Include="src\NeonIds.h" />
     <ClInclude Include="src\NeonLog.h" />
     <ClInclude Include="src\NeonLua.h" />
+    <ClInclude Include="src\NeonQuery.h" />
+    <ClInclude Include="src\NeonQueryTokens.h" />
     <ClInclude Include="src\NeonRules.h" />
     <ClInclude Include="src\version.h" />
     <None Include="src\NeonLegacyGroups.inc" />

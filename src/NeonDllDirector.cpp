@@ -6,11 +6,13 @@
 //  * Grid model: every building with a NEON or legacy 0xBB35xxxx occupant group is tracked as it enters or
 //    leaves the city, so the Lua no longer calls sc4game.automata.get_source_building_count 1,183 times.
 //  * Lua bridge: the "neon" table used by NEON_LUA (see NeonLua.h).
+//  * Query windows: values of the single plant (needs SC4QueryUIHooks.dll, see NeonQuery.cpp).
 #include "NeonEnforcement.h"
 #include "NeonGridModel.h"
 #include "NeonIds.h"
 #include "NeonLog.h"
 #include "NeonLua.h"
+#include "NeonQuery.h"
 #include "NeonRules.h"
 #include "version.h"
 
@@ -158,7 +160,7 @@ public:
 		switch (message->GetType())
 		{
 		case NeonIds::kMsgPostCityInit: PostCityInit(static_cast<cISC4City*>(standard->GetVoid1())); break;
-		case NeonIds::kMsgPreCityShutdown: model.Clear(); NeonEnforcement::Reset(); city = nullptr; break;
+		case NeonIds::kMsgPreCityShutdown: NeonQuery::Unregister(); model.Clear(); NeonEnforcement::Reset(); city = nullptr; break;
 		case NeonIds::kMsgOccupantInserted: AddOccupant(static_cast<cISC4Occupant*>(standard->GetVoid1())); break;
 		case NeonIds::kMsgOccupantRemoved:
 			model.RemoveBuilding(reinterpret_cast<uintptr_t>(standard->GetVoid1()));
@@ -241,6 +243,7 @@ private:
 		NeonLog::Write(NeonLog::Level::Info, "City loaded: %u buildings, %u counted by NEON.",
 			buildingsSeen, static_cast<unsigned>(model.BuildingCount()));
 		BuildCatalog();
+		NeonQuery::Register(&model);
 		NeonLua::SetBeforeUpdate(&NeonDllDirector::BeforeUpdate, this);
 		lastResync = GetTickCount();
 

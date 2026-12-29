@@ -62,6 +62,12 @@ public:
 
 	uint32_t CountOfGroup(uint32_t group) const;
 
+	const NeonBuildingRecord* FindBuilding(uintptr_t key) const;
+
+	// The values of one plant in its query window, at the last Update. False if the model does not count the building.
+	struct PlantPower { double output = 0; double used = 0; }; // MWh it can deliver, MWh of them the city uses
+	bool QueriedPlant(uintptr_t key, PlantPower& power) const;
+
 	// Occupant groups of a legacy sum (for example "TRANSMISSION_RATING").
 	static std::vector<uint32_t> GroupsOfSum(const char* name);
 	// Groups a building is counted under (its 0xBB35xxxx groups, or the group derived from its NEON groups).
@@ -84,6 +90,7 @@ private:
 
 	void AddToTotals(const NeonBuildingRecord& record, int sign);
 	void Compute(const NeonGridInputs& in);
+	double CurrentMwh(const NeonBuildingRecord& record, double garbageToEnergy) const;
 
 	std::unordered_map<uintptr_t, NeonBuildingRecord> buildings;
 	std::unordered_map<uint32_t, GroupTotals> groupTotals;

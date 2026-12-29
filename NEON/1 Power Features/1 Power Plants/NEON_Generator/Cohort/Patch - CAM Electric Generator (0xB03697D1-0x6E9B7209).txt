@@ -1,9 +1,10 @@
 CQZT1###
 ParentCohort=Key:{0x00000000,0x00000000,0x00000000}
-PropCount=0x00000006
+PropCount=0x00000007
 0x00000020:{"Exemplar Name"}=String:1:{"Patch NEON: CAM Electric Generator"}
 0x0062E78A:{"Exemplar Patch Targets"}=Uint32:2:{0x55FDAF8F,0x561E640A}
 0x09A44AC9:{"MWh Rating"}=Uint32:0:{0x00000320}
-0x2A499F85:{"Query exemplar GUID"}=Uint32:0:{0xBB353101}
+0x295DD526:{"Service Company Name Key"}=Uint32:3:{0x2026960B,0xBB352500,0x21011F4A}
+0x2A499F85:{"Query exemplar GUID"}=Uint32:0:{0xBB353090}
 0xAA1DD396:{"OccupantGroups"}=Uint32:6:{0x00001004,0x00001400,0xBB350101,0xB075C142,0x5512235E,0x7283DCD7}
 0xE652E51F:{"KVA Rating"}=Uint32:0:{0x000007D0}
