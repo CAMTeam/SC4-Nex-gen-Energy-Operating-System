@@ -4,5 +4,5 @@ PropCount=0x00000005
 0x00000020:{"Exemplar Name"}=String:1:{"Patch NEON: SM2 Substation Transfer box"}
 0x0062E78A:{"Exemplar Patch Targets"}=Uint32:2:{0x7CC07882,0xA783D2D5}
 0x2A499F85:{"Query exemplar GUID"}=Uint32:0:{0xBB353121}
-0xAA1DD396:{"OccupantGroups"}=Uint32:3:{0x00001004,0x00001400,0xBB35014F}
-0xAA1DD399:{"Building Submenus"}=Uint32:0:{0x04986B76}
+0xAA1DD396:{"OccupantGroups"}=Uint32:3:{0x00001004,0x00001400,0xB2718077}
+0xAA1DD399:{"Building Submenus"}=Uint32:0:{0x64893FBF}
