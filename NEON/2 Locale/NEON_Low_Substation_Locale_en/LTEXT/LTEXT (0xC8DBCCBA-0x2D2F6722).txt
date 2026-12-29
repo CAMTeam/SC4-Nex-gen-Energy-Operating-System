@@ -1,0 +1,10 @@
+Monthly Cost:    #m:ea54d286#
+
+The smallest transformer: a pad-mounted cabinet that serves a few buildings. Its humming makes Sims nervous, so keep it away from homes.
+Created by Kloudkicker
+
+Lot Size: 1x1 -- Bulldoze: #m:099AFACD#
+Provides no Jobs
+Garbage: 0 -- Water: #d:C8ED2D84#
+
+Transformer
