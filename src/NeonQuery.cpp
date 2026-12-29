@@ -17,7 +17,8 @@
 // How it works: sc4-query-ui-hooks tells its subscribers when a building query opens and closes. Before the window is
 // built a callback for unknown tokens is added to the game's string detokenizer; after the window is shown it is removed.
 // The company names of the windows work in the same way, in SC4SIM (src/query/CompanyNames.cpp). The numbers are computed
-// when the token is read, not when the window opens, because the first text of every NEON window recalculates the grid.
+// when the token is read, not when the window opens: the text "Serviced by", which comes before them in every NEON
+// window, recalculates the grid.
 // No game code is patched and no address is used.
 //
 // Without SC4QueryUIHooks.dll the windows show the names of the tokens instead of these values.

@@ -206,12 +206,27 @@ namespace
 		Check("token of the output", *PlantValue("neon_plant_output", power) == "7123", 1);
 		Check("token of the power used", *PlantValue("neon_plant_used", power) == "6010", 1);
 		Check("a token of the game is left alone", PlantValue("city", power).has_value(), 0);
-		Check("coal", NoteOf({ 0x1004, kOgCoal, kOgBaseLoad }).label, 0x10000083);
-		Check("fission", NoteOf({ kOgFission }).label, 0x10000086);
-		Check("a gas generator is not a gas plant", NoteOf({ kOgGenerators, kOgNaturalGas }).label, 0x1000007E);
-		Check("solar panels", NoteOf({ kOgGenerators, kOgSolar }).label, 0x10000081);
-		Check("a special plant has the general note", NoteOf({ kOgSpecial }).label, 0x10000083);
-		Check("the value goes with its label", NoteOf({ kOgWind }).value, 0x20000082);
+		// The notes of the former windows, one for each type of plant: label and value.
+		struct NoteCase { const char* name; std::vector<uint32_t> groups; uint32_t label, value; };
+		const NoteCase notes[] = {
+			{ "coal",                           { 0x1004, kOgCoal, kOgBaseLoad },   0x10000083, 0x20000083 },
+			{ "oil",                            { kOgOil },                         0x10000087, 0x20000087 },
+			{ "gas",                            { kOgNaturalGas },                  0x10000087, 0x20000087 },
+			{ "a gas generator is no gas plant", { kOgGenerators, kOgNaturalGas },  0x1000007E, 0x2000007E },
+			{ "solar plant",                    { kOgSolar },                       0x10000081, 0x20000081 },
+			{ "solar panels",                   { kOgGenerators, kOgSolar },        0x10000081, 0x20000081 },
+			{ "wind",                           { kOgWind },                        0x10000082, 0x20000082 },
+			{ "geothermal",                     { kOgGeothermal },                  0x10000085, 0x20000085 },
+			{ "fission",                        { kOgFission },                     0x10000086, 0x20000086 },
+			{ "fusion",                         { kOgFusion },                      0x10000088, 0x20000088 },
+			{ "waste to energy",                { kOgWasteToEnergy },               0x10000084, 0x20000084 },
+			{ "special: the general note",      { kOgSpecial },                     0x10000083, 0x20000083 },
+		};
+		for (const NoteCase& c : notes)
+		{
+			Check(c.name, NoteOf(c.groups).label, c.label);
+			Check(c.name, NoteOf(c.groups).value, c.value);
+		}
 	}
 }
 
