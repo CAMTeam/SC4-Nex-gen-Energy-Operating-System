@@ -1,0 +1,2 @@
+Percent of all generated power that comes from Peak sources and any converted to Peak by Power Storage
+

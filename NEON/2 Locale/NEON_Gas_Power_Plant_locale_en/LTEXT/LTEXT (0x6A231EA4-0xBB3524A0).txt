@@ -1,0 +1,9 @@
+59 MW Natural Gas Power Plant is not available.
+Requirements:
+    - Manuf. and High-tech industry pop.: #unlock_variables.NAT_GAS_34_MW_IMHT_POP#
+    - Total city energy demands plus deals: #unlock_variables.NAT_GAS_34_MW_ENERGY_DEMAND#
+    - Unused Transmission Capacity: #kva_rating.ID_BB3500A0# kVA
+----------------------------------------------------------
+    - #game.g_city_im_population+game.g_city_iht_population# Current Manuf. and HT industry pop.
+    - #grid_logic_var.MWH_DEMAND_TOTAL# MWh City Demand
+    - #run_grid_balance_variables ("T")# kVA Transmission Capacity Available

@@ -1,0 +1,2 @@
+Total transmission station capacity from all operational stations in the city in kilovolt-amps
+

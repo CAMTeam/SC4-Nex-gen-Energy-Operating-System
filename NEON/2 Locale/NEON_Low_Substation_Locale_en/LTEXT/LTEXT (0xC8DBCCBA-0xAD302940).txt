@@ -1,0 +1,10 @@
+Monthly Cost:    #m:ea54d286#
+
+The largest transformer available, the negative effect these have on Residential, Commercial, and high-tech Industrial  demand is severe out to 30 tiles, but Industry doesn't mind them.
+Created by Kloudkicker
+
+Lot Size: 1x2 -- Bulldoze: #m:099AFACD#
+Provides no Jobs
+Garbage: 0 -- Water: #d:C8ED2D84#
+
+Transformer

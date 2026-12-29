@@ -1,0 +1,9 @@
+60 MVA Shoreline Power Station is not available.
+Requirements:
+    - Large Power Plants: #unlock_variables.TRANS_SUBSTATION_60_MVA_S_POWER_PLANT# (#grid_logic_var.LARGE_POWER_COUNT# built)
+    - Total city energy demand plus deals: #unlock_variables.TRANS_SUBSTATION_60_MVA_S_ENERGY_DEMAND#
+    - Bridge Built: #unlock_variables.TRANS_SUBSTATION_60_MVA_S_BRIDGE#
+    - Unused Distribution Capacity: #kva_rating.ID_BB350124# kVA
+----------------------------------------------------------
+    - #grid_logic_var.MWH_DEMAND_TOTAL# MWh City Demand
+    - #run_grid_balance_variables ("D")# kVA Distribution Capacity Available

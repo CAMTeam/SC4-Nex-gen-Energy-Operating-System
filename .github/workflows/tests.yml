@@ -78,6 +78,21 @@ jobs:
           g++ -std=c++20 -Isrc tests/enforcement_test.cpp src/NeonEnforcement.cpp src/NeonGridModel.cpp -o enforcement_test
           ./enforcement_test
 
+  mod-data:
+    # The sources of NEON's .dat files: every package builds and gives back the same sources (tools/build_dat.py).
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Test build_dat.py and extract_dat.py
+        run: python3 tools/tests/test_build_dat.py
+
+      - name: Build every package
+        run: python3 tools/build_dat.py
+
   pr-check-script:
     # The PR checks script itself (.github/scripts/check_pr.py).
     runs-on: ubuntu-latest

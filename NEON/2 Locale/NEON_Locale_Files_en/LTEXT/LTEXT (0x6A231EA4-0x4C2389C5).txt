@@ -1,0 +1,1 @@
+The only hitch is that the new toys require depleted uranium pellets to operate. VuCoToys has pulled some strings for you to build a prototype <a href="#link_id#game.tool_plop_building(building_tool_types.NUKE_POWER)">87 MW Fission Power Plant</a> in town, which should help.

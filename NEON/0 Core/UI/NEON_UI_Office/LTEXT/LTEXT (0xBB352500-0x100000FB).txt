@@ -1,0 +1,2 @@
+Total amount of Power Storage operational in the city that is not being used in MWh per month
+

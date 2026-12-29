@@ -1,0 +1,13 @@
+Monthly Cost:    #m:ea54d286#
+
+Distribution Capacity Used: 4,125 kVA
+
+Ties several Inverters together and changes their voltage from Household to Distribution voltage, allowing larger fields of PV panels to be built as Small Solar Plants instead of simple Generators.
+Created by Simmer2
+
+Lot Size: 2x2 -- Bulldoze: #m:099AFACD#
+Provides 2 §, 6 §§, and 1 §§§ Jobs
+Garbage: 42 -- Water: #d:C8ED2D84#
+Power Used: #d:27812854#
+
+Small Intermediate Electrical Feature (Special)

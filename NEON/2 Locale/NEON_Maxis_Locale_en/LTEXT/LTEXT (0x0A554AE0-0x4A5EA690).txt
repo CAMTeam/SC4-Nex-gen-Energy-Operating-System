@@ -1,0 +1,16 @@
+The 2nd largest conventional power plant that can meet Peak Load demands, it produces half the pollution of a mid-size Coal plant at nearly half the cost per megawatt-hour of the largest Natural Gas plant.
+
+Created by Maxis Corporation
+
+Monthly Cost:    #m:ea54d286#
+Power Generated: #d:27812852# MWh/month
+Transmission Capacity Used: #d:E652E51F# kVA
+Provides 28 §, 15 §§, and 5 §§§ Jobs
+Bulldoze: #m:099AFACD#
+Garbage: 22 
+Water: #d:C8ED2D84#
+75 years 
+Average Cost/GWh: §358.31
+
+Plant Type: Large Peak Load
+Size: 4x4 

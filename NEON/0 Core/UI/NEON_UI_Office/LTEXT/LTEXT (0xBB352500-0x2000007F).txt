@@ -1,0 +1,1 @@
+#math.floor (math.random()*0.01*(game.trend_value(game_trends.G_POWER_PRODUCED,0) - (grid_logic_var.GEN_I_POWER + grid_logic_var.GEN_B_POWER + grid_logic_var.GEN_P_POWER)))#

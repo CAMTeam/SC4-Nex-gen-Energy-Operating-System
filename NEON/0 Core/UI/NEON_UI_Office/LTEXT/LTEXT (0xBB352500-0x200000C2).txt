@@ -1,0 +1,1 @@
+#grid_logic_var.UNS_SOLAR_COUNT#

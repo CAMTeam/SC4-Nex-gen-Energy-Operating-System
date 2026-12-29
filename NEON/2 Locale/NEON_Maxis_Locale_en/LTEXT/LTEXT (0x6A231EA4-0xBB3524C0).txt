@@ -1,0 +1,5 @@
+15 MW Coal Power Plant is not available.
+Requirements:
+    - Unused Transmission Capacity: #kva_rating.ID_BB3500C0# kVA
+----------------------------------------------------------
+    - #run_grid_balance_variables ("T")# kVA Transmission Capacity Available

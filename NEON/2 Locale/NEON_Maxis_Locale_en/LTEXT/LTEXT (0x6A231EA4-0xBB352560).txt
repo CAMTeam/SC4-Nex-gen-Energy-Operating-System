@@ -1,0 +1,7 @@
+1 MW Wind Turbine is not available.
+Requirements:
+    - 1 Wind Maint. Facility per 25 Wind Turbines
+    - Unused Distribution Capacity: #kva_rating.ID_BB350160# kVA
+----------------------------------------------------------
+    - #sc4game.automata.get_source_building_count(hex2dec("BB350140"))# Facilities allows #sc4game.automata.get_source_building_count(hex2dec("BB350140"))*25# Wind Turbines (#sc4game.automata.get_source_building_count(hex2dec("BB350160"))# built)
+    - #run_grid_balance_variables ("D")# kVA Distribution Capacity Available

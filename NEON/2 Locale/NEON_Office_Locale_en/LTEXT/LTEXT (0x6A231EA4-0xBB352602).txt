@@ -1,0 +1,6 @@
+SM2 Energy Corp's SINGO Central Office is not available.
+Requirements:
+    - SINGO Maintenance Facility (#sc4game.automata.get_source_building_count(hex2dec("BB350201"))# built)
+    - City Power Exports: #unlock_variables.AMPS_MAIN_OFFICE_POWER_EXPORT#
+----------------------------------------------------------
+    - #game.trend_value(game_trends.G_POWER_EXPORTED,0)# Current Power Exported

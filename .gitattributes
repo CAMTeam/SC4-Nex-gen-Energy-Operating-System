@@ -1,0 +1,4 @@
+# The mod's sources in NEON/ are kept byte for byte: the CRLF line breaks inside texts and UI files are game data,
+# and lua/NEON_LUA_DLL_ONLY.txt is packed into NEON_Core_Files.dat as it is.
+NEON/** -text
+lua/*.txt -text

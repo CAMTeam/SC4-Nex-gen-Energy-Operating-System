@@ -1,0 +1,14 @@
+Monthly Cost:    #m:ea54d286#
+
+Power Generated: #d:27812852# MWh/month
+Distribution Capacity Used: #d:E652E51F# kVA
+
+The large initial startup costs limit the use of these plants to places where the market isn't already saturated with Base Load power generation, making it competitive to Peak and Intermediate sources.
+Created by Pegasus
+
+100 years - Size: 2x4 - Bulldoze: #m:099AFACD#
+Provides 6 §, 9 §§, and 2 §§§ Jobs
+Garbage: 2 -- Water: #d:C8ED2D84#
+Average Cost/GWh: §365.74
+
+Plant Type: Small Base Load

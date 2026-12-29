@@ -1,0 +1,2 @@
+Total amount of distribution substation capacity used by Small Power Plants in the city in kilovolt-amps
+

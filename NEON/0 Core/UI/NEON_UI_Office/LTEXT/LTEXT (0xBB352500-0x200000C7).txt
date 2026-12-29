@@ -1,0 +1,1 @@
+#grid_logic_var.TOTAL_POWER_COUNT#

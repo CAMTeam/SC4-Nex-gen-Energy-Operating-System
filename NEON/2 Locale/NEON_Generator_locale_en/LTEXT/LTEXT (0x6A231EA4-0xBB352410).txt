@@ -1,0 +1,5 @@
+200 kW PV Panel Set is not available.
+Requirements:
+    - Need 1 Inverter per 16 PV Panel Sets
+----------------------------------------------------------
+    - #sc4game.automata.get_source_building_count(hex2dec("BB35014F"))# Inverters allows #sc4game.automata.get_source_building_count(hex2dec("BB35014F"))*16# PV Panel Sets (#grid_logic_var.PV_PANEL_SETS# built)

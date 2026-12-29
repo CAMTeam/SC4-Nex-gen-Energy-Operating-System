@@ -1,0 +1,6 @@
+1.3 GW Fission Power Facility is not available.
+Requirements:
+    - Large Fission Plant besides the 87 MW Fission Plant (#(grid_logic_var.LARGE_FISSION_COUNT - sc4game.automata.get_source_building_count(hex2dec("BB350078")))# built)
+    - Unused Transmission Capacity: #kva_rating.ID_BB350080/1000# MVA
+----------------------------------------------------------
+    - #run_grid_balance_variables ("T")/1000# MVA Transmission Capacity Available

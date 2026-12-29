@@ -1,0 +1,2 @@
+Total power produced by all Peak sources and power converted to Peak by Power Storage in MWh per month
+

@@ -1,0 +1,1 @@
+#grid_logic_var.LARGE_WASTE_COUNT+ grid_logic_var.SMALL_WASTE_COUNT#

@@ -1,0 +1,8 @@
+Kloudkicker Industries' SINGO Corporate Headquarters is not available.
+Requirements:
+    - SINGO Research Facility (#sc4game.automata.get_source_building_count(hex2dec("BB350203"))# built)
+    - Total City Population: #unlock_variables.AMPS_CORP_HQ_CITY_POP#
+    - Total Region Population: #unlock_variables.AMPS_CORP_HQ_REG_POP#
+----------------------------------------------------------
+    - #game.g_city_rci_population# City Population
+    - #game.g_region_rci_population# Region Population

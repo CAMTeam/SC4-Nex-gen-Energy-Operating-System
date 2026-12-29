@@ -1,0 +1,11 @@
+Monthly Cost:    #m:ea54d286#
+
+At 72 megawatts of power handling, one station will feed an entire city, several outlying communities, and service dozens of power plants.
+Created by homefryes
+Re-lotted by Kloudkicker
+
+Lot Size: 5x4 -- Bulldoze: #m:099AFACD#
+Provides 13 §, 18 §§, and 6 §§§ Jobs
+Garbage: 40 -- Water: #d:C8ED2D84#
+
+Transmission Station

@@ -1,0 +1,2 @@
+Total power in MWh per month that is below Minimum Peak Load and needs to be produced or imported
+

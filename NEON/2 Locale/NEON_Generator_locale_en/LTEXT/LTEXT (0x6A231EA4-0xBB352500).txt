@@ -1,0 +1,8 @@
+150 kW Natural Gas Generator is not available.
+Requirements:
+    - Distribution Capacity less than #unlock_variables.NAT_GAS_GEN_180_KW_DISTRIB_AVAIL# kVA
+    - Game Month of 1st year greater than #unlock_variables.NAT_GAS_GEN_180_KW_MONTH_AVAIL#
+    - Residential Population less than #unlock_variables.NAT_GAS_GEN_180_KW_POP#
+----------------------------------------------------------
+    - #run_grid_balance_variables ("D")# kVA Distribution Capacity Available
+    - #game.g_city_r_population# Current City Population

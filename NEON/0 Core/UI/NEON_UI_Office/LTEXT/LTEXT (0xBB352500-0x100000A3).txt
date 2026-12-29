@@ -1,0 +1,2 @@
+Total power used that is from Base sources (Coal, Biomass, Geothermal, Waste, Hydroelectric, Fission, Fusion) in MWh per month
+

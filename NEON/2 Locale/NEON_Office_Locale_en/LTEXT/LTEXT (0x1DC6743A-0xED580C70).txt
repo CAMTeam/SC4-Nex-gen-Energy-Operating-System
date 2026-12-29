@@ -1,0 +1,11 @@
+Monthly Cost:    §0
+
+A rural power company front office for your Sims to pay their power bills, set up, cancel, or change their service.
+Created by Kloudkicker
+
+Lot Size: 2x2 -- Bulldoze: #m:099AFACD#
+Provides 5 §, 15 §§, and 1 §§§ Jobs
+Garbage: 4 -- Water: #d:C8ED2D84#
+Power: #d:27812854#
+
+Front Office

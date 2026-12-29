@@ -1,0 +1,2 @@
+Total Power Storage capacity used to convert Maximum Intermediate and Base power into Net Peak Power in MWh per month
+

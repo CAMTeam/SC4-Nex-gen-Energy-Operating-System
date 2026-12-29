@@ -1,0 +1,2 @@
+Total transformer capacity unused and available in the city in kilovolt-amps
+

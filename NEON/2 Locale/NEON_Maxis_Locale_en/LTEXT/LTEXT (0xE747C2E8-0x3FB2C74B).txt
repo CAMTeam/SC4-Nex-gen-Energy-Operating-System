@@ -1,0 +1,16 @@
+A small BWR (Boiling Water Reactor) reactor, these plants can easily melt down if left operating too long. They are a prerequisite to building larger and more advanced reactors.
+
+Created by Maxis Corporation
+
+Monthly Cost:    #m:ea54d286#
+Power Generated: #d:27812852# MWh/month
+Transmission Capacity Used: #d:E652E51F# kVA
+Provides 20 §, 22 §§, and 8 §§§ Jobs
+Bulldoze: #m:099AFACD#
+Garbage: 15
+Water: #d:C8ED2D84#
+60 years
+Average Cost/GWh: §522.15
+
+Plant Type: Large Base Load
+Size: 5x4

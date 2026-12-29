@@ -55,5 +55,5 @@
 - [ ] Tests added or updated, and green (`Tests` check)
 - [ ] `src/version.h`, `README.md` and `docs/README.it.md` (with its changelog, *Correzioni*) updated, if a feature
       changed
-- [ ] No SC4 package file committed; data changes made in the `tools/` scripts or their inputs
+- [ ] No SC4 package file committed; data changes made in the sources in `NEON/` or in the `tools/` scripts
 - [ ] Generated files (`src/NeonLegacy*.inc`, `lua/NEON_LUA_DLL_ONLY.txt`) regenerated with their script, not edited

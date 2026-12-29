@@ -1,0 +1,10 @@
+Monthly Cost:    #m:ea54d286#
+
+Similar to the 3 MVA station, this version includes a maintenance shed and heavier load-handling ability, as well as severely negative effects on housing and high-tech industry, and moderately negative effects on commerce within 30 tiles.
+Created by Simmer2
+
+Lot Size: 2x2 -- Bulldoze: #m:099AFACD#
+Provides 2 §, 3 §§, and 1 §§§ Jobs
+Garbage: 2 -- Water: #d:C8ED2D84#
+
+Distribution Substation

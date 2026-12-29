@@ -1,0 +1,10 @@
+CQZT1###
+ParentCohort=Key:{0x00000000,0x00000000,0x00000000}
+PropCount=0x00000007
+0x00000020:{"Exemplar Name"}=String:1:{"Patch NEON: DK1 Substation"}
+0x0062E78A:{"Exemplar Patch Targets"}=Uint32:2:{0x73156766,0xF76F8EEC}
+0x2A499F85:{"Query exemplar GUID"}=Uint32:0:{0xBB353031}
+0x8A416A99:{"User Visible Name Key"}=Uint32:3:{0x2026960B,0x6A231EA4,0xBB352031}
+0xAA1DD396:{"OccupantGroups"}=Uint32:3:{0x00001004,0x00001400,0xBB350031}
+0xAA1DD399:{"Building Submenus"}=Uint32:0:{0xEF2C3770}
+0xEA3209F8:{"Conditional Building"}=Bool:0:{True}

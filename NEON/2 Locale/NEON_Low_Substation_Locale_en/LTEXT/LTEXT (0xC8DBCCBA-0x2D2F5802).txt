@@ -1,0 +1,10 @@
+Monthly Cost:    #m:ea54d286#
+
+A larger transformer for your business districts. These units have a large negative effect on Residential and high-tech Industrial demand, so place them 15 tiles away from housing tracts.
+Created by Kloudkicker
+
+Lot Size: 1x1 -- Bulldoze: #m:099AFACD#
+Provides no Jobs
+Garbage: 0 -- Water: #d:C8ED2D84#
+
+Transformer

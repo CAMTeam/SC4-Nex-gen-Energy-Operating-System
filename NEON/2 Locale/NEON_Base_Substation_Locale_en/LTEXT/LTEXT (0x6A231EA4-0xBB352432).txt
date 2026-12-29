@@ -1,0 +1,9 @@
+2 MVA Distribution Substation is not available.
+Requirements:
+    - High wealth residential population: #unlock_variables.DIST_SUBSTATION_2_MVA_R3_POP#
+    - Total city energy demand plus deals: #unlock_variables.DIST_SUBSTATION_2_MVA_ENERGY_DEMAND#
+    - Unused Transformer Capacity: #kva_rating.ID_BB350032# kVA
+----------------------------------------------------------
+    - #game.g_city_r3_population# Current High wealth res. population
+    - #grid_logic_var.MWH_DEMAND_TOTAL# MWh City Demand
+    - #run_grid_balance_variables ("X")# kVA Transformer Capacity Available

@@ -1,0 +1,1 @@
+It's simple math: you need the power, you've got the cash -- one plus one equals you put in another fusion power plant. A pretty penny, sure, but that old cliché, "spend a little, save a lot" works here. Spend for <a href="#link_id#game.tool_plop_building(building_tool_types.HYDROGEN_POWER_PLANT)">Fusion</a>, save your rear when the power needs for #city# spike.

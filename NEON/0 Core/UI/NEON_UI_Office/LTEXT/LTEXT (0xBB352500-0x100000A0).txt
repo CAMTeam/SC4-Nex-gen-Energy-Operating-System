@@ -1,0 +1,2 @@
+Percent of used power that is from Intermediate sources (Solar, Wind, Tidal)
+

@@ -1,0 +1,2 @@
+Percent of used power that is from Peak sources (Oil, Natural Gas, Microwave)
+

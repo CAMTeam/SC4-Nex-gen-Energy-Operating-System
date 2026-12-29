@@ -1,0 +1,10 @@
+Monthly Cost:    #m:ea54d286#
+
+This facility from Kloudkicker Industries allows construction and maintenance of up to 25 Wind Turbines per building. While it nominally increases the cost of wind power, it's essential to ensuring that the turbines last longer than a few weeks.
+Created by Kloudkicker and RobertaME
+
+Lot Size: 4x4 -- Bulldoze: #m:099AFACD#
+Provides 15 §, 40 §§, and 12 §§§ Jobs
+Garbage: 250 -- Water: #d:C8ED2D84#
+
+Misc. Electrical Feature

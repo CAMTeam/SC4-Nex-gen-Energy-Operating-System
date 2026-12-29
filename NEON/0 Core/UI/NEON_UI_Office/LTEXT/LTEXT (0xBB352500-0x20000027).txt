@@ -1,0 +1,1 @@
+#grid_logic_var.LARGE_POWER_RATING# kVA

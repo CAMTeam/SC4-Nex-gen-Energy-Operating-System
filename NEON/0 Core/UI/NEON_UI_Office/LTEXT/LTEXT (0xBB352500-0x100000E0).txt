@@ -1,0 +1,2 @@
+Total amount of transformer capacity used in the city in kilovolt-amps
+

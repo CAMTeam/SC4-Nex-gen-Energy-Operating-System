@@ -1,0 +1,2 @@
+Percent of used power that is from Base sources (Coal, Biomass, Geothermal, Waste, Hydroelectric, Fission, Fusion)
+

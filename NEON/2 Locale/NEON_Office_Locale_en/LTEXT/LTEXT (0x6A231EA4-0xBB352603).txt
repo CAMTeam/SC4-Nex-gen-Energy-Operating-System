@@ -1,0 +1,8 @@
+SM2 Energy Corp's SINGO Research Facility is not available.
+Requirements:
+    - SINGO Central Office (#sc4game.automata.get_source_building_count(hex2dec("BB350202"))# built)
+    - Power Generated of each type: #unlock_variables.AMPS_RES_FACILITY_ENERGY_DEMAND# MWh
+----------------------------------------------------------
+    - #run_grid_balance_variables("I")# MWh Inter. Power Generated
+    - #grid_logic_var.GEN_B_POWER# MWh Base Power Generated
+    - #grid_logic_var.GEN_P_POWER# MWh Peak Power Generated

@@ -1,0 +1,10 @@
+Monthly Cost:    #m:ea54d286#
+
+Designed to transmit power across rivers, this has the same power-handling capability as the standard 60 MVA station. Use with Underwater Power Cables to connect across rivers or to bring in power from Offshore Wind Turbines.
+Created by Simmer2
+
+Lot Size: 3x6 -- Bulldoze: #m:099AFACD#
+Provides 8 §, 12 §§, and 4 §§§ Jobs
+Garbage: 28 -- Water: #d:C8ED2D84#
+
+Transmission Station

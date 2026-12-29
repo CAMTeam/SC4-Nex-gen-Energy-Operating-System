@@ -1,0 +1,2 @@
+Percent of Intermediate power generated that comes from Generators
+

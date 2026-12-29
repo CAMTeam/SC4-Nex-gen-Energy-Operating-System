@@ -1,0 +1,10 @@
+Monthly Cost:    #m:ea54d286#
+
+This station has an even higher load-handling capacity than smaller stations, but with an increased negative effect on Residential and high-tech Industry land values within 30 tiles. Commercial desirability is affected only half as much.
+Created by Pegasus
+
+Lot Size: 2x2 -- Bulldoze: #m:099AFACD#
+Provides 2 §, 3 §§, and 1 §§§ Jobs
+Garbage: 2 -- Water: #d:C8ED2D84#
+
+Distribution Substation

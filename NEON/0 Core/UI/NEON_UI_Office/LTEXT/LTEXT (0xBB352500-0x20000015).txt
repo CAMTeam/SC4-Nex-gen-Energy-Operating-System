@@ -1,0 +1,1 @@
+#(grid_logic_var.BATTERY_P_POWER / math.max(grid_logic_var.GEN_I_POWER+grid_logic_var.GEN_B_POWER,1)) * 100#%

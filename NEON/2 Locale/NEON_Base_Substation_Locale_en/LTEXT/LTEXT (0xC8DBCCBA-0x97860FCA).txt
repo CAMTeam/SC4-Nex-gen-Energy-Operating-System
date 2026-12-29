@@ -1,0 +1,10 @@
+Monthly Cost:    #m:ea54d286#
+
+With 50% higher power handling than even the best of earlier models, this array of transformers can keep a large number high-capacity transformers charged and balanced, but the negative effect on Residential, Commercial, and High-tech Industrial desirability is severe out to 45 tiles.
+Created by Simmer2
+
+Lot Size: 2x2 -- Bulldoze: #m:099AFACD#
+Provides 4 §, 5 §§, and 2 §§§ Jobs
+Garbage: 5 -- Water: #d:C8ED2D84#
+
+Distribution Substation

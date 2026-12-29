@@ -1,0 +1,1 @@
+(#grid_logic_var.MAX_B_POWER# max)

@@ -1,0 +1,13 @@
+CQZT1###
+ParentCohort=Key:{0x00000000,0x00000000,0x00000000}
+PropCount=0x0000000A
+0x00000020:{"Exemplar Name"}=String:1:{"Patch NEON: SM2 Sim Gideon NG Power Plant"}
+0x0062E78A:{"Exemplar Patch Targets"}=Uint32:2:{0xBBFCE7B9,0x6DD69839}
+0x09A44AC9:{"MWh Rating"}=Uint32:0:{0x0000733C}
+0x2A499F85:{"Query exemplar GUID"}=Uint32:0:{0xBB3530A0}
+0x8A416A99:{"User Visible Name Key"}=Uint32:3:{0x2026960B,0x6A231EA4,0xBB3520A0}
+0xAA1DD396:{"OccupantGroups"}=Uint32:5:{0x00001004,0x00001400,0xBB3500A0,0x5512235E,0x7283DCD7}
+0xAA1DD399:{"Building Submenus"}=Uint32:1:{0xD2430E09}
+0xCA416AB5:{"Item Description Key"}=Uint32:3:{0x2026960B,0xBBFCE7B9,0x6DD69839}
+0xE652E51F:{"KVA Rating"}=Uint32:0:{0x00012016}
+0xEA3209F8:{"Conditional Building"}=Bool:0:{True}

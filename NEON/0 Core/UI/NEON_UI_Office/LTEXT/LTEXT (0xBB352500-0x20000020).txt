@@ -1,0 +1,1 @@
+#grid_logic_var.D_NAT_GAS_POWER# MWh

@@ -1,0 +1,3 @@
+Build Power Systems|Select a plant, review its power grid needs, and choose a site in your city.
+Place transformers around your city and distribution substations along the border nearest the power plant site. Then place sufficient transmission substations near the site of the new power plant. Connect transmission substations to distribution substations with power lines.
+Since zones contain underground lines you need only connect outlying zones with lines.

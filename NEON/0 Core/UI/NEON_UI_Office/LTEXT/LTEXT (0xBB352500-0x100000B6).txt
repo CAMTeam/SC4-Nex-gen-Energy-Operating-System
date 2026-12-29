@@ -1,0 +1,2 @@
+Percent of all generated power, minus power converted by Power Storage, that comes from Intermediate sources
+

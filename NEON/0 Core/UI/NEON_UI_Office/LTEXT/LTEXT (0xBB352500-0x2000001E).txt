@@ -1,0 +1,1 @@
+#grid_logic_var.D_FUSION_POWER# MWh

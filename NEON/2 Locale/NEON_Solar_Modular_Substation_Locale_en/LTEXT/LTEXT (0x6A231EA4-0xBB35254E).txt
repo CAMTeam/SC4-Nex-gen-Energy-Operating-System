@@ -1,0 +1,5 @@
+3.3 MW Step-up Transformer is not available.
+Requirements:
+    - Unused Distribution Capacity: #kva_rating.ID_BB35014E# kVA
+----------------------------------------------------------
+    - #run_grid_balance_variables ("D")# kVA Distribution Capacity Available

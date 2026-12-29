@@ -1,0 +1,2 @@
+Power available to meet City Demanded Load less exports and unusable power above Intermediate or Base maximum allowed
+

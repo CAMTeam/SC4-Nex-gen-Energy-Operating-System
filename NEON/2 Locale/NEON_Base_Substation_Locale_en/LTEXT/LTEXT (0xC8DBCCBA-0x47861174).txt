@@ -1,0 +1,10 @@
+Monthly Cost:    #m:ea54d286#
+
+The largest distribution substation, these can service a small city without smaller substations or be ganged together to support the largest, reducing costs. Keep 45 tiles away from Residential, Commercial, and high-tech Industry lots.
+Created by Simmer2
+
+Lot Size: 4x2 -- Bulldoze: #m:099AFACD#
+Provides 8 §, 10 §§, and 3 §§§ Jobs 
+Garbage: 10 -- Water: #d:C8ED2D84#
+
+Distribution Substation

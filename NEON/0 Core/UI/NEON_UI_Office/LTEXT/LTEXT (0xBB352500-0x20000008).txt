@@ -1,0 +1,1 @@
+#((grid_logic_var.MAX_I_POWER / math.max(grid_logic_var.USED_I_POWER+grid_logic_var.USED_B_POWER+grid_logic_var.USED_P_POWER,1)) * 100)+0.5#%

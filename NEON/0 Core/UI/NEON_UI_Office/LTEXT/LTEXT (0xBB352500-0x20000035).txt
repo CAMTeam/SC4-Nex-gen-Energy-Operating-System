@@ -1,0 +1,1 @@
+#(grid_logic_var.LARGE_WIND_COUNT + grid_logic_var.SMALL_WIND_COUNT) / math.max(sc4game.automata.get_source_building_count(hex2dec("BB350140")),1)#

@@ -1,0 +1,1 @@
+#grid_logic_var.LARGE_SPECIAL_P_COUNT + grid_logic_var.SMALL_SPECIAL_P_COUNT#

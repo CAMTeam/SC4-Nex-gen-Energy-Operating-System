@@ -1,0 +1,1 @@
+#grid_logic_var.BATTERY_P_POWER# MWh

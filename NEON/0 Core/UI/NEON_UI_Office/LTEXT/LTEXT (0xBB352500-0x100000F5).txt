@@ -1,0 +1,2 @@
+Total number of each plant type that is a Small Power Plant (powered through distribution substations)
+

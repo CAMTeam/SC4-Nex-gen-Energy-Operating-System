@@ -1,0 +1,11 @@
+CQZT1###
+ParentCohort=Key:{0x00000000,0x00000000,0x00000000}
+PropCount=0x00000008
+0x00000020:{"Exemplar Name"}=String:1:{"Patch NEON: SM2 Mobile Power Generator L"}
+0x0062E78A:{"Exemplar Patch Targets"}=Uint32:2:{0x7CC07882,0x65FC4DF7}
+0x09A44AC9:{"MWh Rating"}=Uint32:0:{0x000005DC}
+0x2A499F85:{"Query exemplar GUID"}=Uint32:0:{0xBB353002}
+0x8A416A99:{"User Visible Name Key"}=Uint32:3:{0x2026960B,0x6A231EA4,0xBB352002}
+0xAA1DD396:{"OccupantGroups"}=Uint32:6:{0x00001004,0x00001400,0xBB350002,0xB075C142,0xD6B169D9,0x7283DCD7}
+0xAA1DD399:{"Building Submenus"}=Uint32:0:{0x14D53C20}
+0xE652E51F:{"KVA Rating"}=Uint32:0:{0x00000EA6}

@@ -1,0 +1,9 @@
+16 MW Solar Thermal Plant is not available.
+Requirements:
+    - High wealth residential population: #tuning_constants.SOLAR_RH_POP#
+    - Mayor Rating: #tuning_constants.SOLAR_MR#
+    - Unused Distribution Capacity: #kva_rating.ID_BB350151# kVA
+----------------------------------------------------------
+    - #game.g_city_r3_population# Current High-wealth Population
+    - #game.ga_mayor_rating# Mayor Rating
+    - #run_grid_balance_variables ("D")# kVA Distribution Capacity Available

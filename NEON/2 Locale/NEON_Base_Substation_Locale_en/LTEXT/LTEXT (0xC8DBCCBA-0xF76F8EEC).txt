@@ -1,0 +1,10 @@
+Monthly Cost:    #m:ea54d286#
+
+An improvement over the older substations, these small units can provide power distribution to more buildings more economically. They look nicer, but still have negative effects on nearby Residential and high-tech Industrial land value.
+Created by DK1
+
+Lot Size: 1x1 -- Bulldoze: #m:099AFACD#
+Provides 1 §§ Job
+Garbage: 1 -- Water: #d:C8ED2D84#
+
+Distribution Substation

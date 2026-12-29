@@ -1,0 +1,2 @@
+Percentage of Maximum Intermediate and Base Power that is being converted to Net Peak Power by batteries
+

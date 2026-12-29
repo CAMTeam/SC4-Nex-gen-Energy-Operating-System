@@ -1,0 +1,2 @@
+Total number of operational Power Storage lots in the city
+

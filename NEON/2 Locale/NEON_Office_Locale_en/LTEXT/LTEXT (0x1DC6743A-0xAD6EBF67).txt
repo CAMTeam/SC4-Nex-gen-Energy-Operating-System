@@ -1,0 +1,11 @@
+Monthly Cost:    §0
+
+The Corporate Headquarters of SINGO, the SimNation Independent Grid Operator. Allows more Population, Business, and Industry to come to the city and attracts businesses.
+Created by Kloudkicker
+
+Lot Size: 5x7 -- Bulldoze: #m:099AFACD#
+Provides 653 §, 5,005 §§, and 762 §§§ Jobs
+Garbage: 109 -- Water: #d:C8ED2D84#
+Power: #d:27812854#
+
+Corporate Headquarters

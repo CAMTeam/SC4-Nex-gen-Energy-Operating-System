@@ -1,0 +1,9 @@
+87 MW Fission Power Plant is not available.
+Requirements:
+    - Total city size: #tuning_constants.NUKE_CITY_POP#
+    - Total city energy demand plus deals: #tuning_constants.NUKE_ENERGY_DEMAND#
+    - Unused Transmission Capacity: #kva_rating.ID_BB350078# kVA
+----------------------------------------------------------
+    - #game.g_city_rci_population# City Population
+    - #grid_logic_var.MWH_DEMAND_TOTAL# MWh City Demand
+    - #run_grid_balance_variables ("T")# kVA Transmission Capacity Available

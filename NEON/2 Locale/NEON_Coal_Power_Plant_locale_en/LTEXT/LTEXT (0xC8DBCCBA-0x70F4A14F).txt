@@ -1,0 +1,14 @@
+Monthly Cost:    #m:ea54d286#
+
+Power Generated: #d:27812852# MWh/month
+Transmission Capacity Used: #d:E652E51F# kVA
+
+These new plants produce less pollution than the largest Natural Gas plant, generate more power than the Maxis Natural Gas plant, but require more money to build and cannot load follow.
+Created by SimGoober
+
+75 years - Size: 7x5 - Bulldoze: #m:099AFACD#
+Provides 33 §, 30 §§, and 6 §§§ Jobs
+Garbage: 300 -- Water: #d:C8ED2D84#
+Average Cost/GWh: §254.28
+
+Plant Type: Large Base Load

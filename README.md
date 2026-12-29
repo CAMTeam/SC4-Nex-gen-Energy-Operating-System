@@ -24,6 +24,7 @@ can make the game actually deliver only the power that the NEON grid is able to 
 - [Configuration](#configuration)
 - [Lua API](#lua-api)
 - [Building](#building)
+- [Mod data](#mod-data)
 - [Testing](#testing)
 - [Releases](#releases)
 - [Repository layout](#repository-layout)
@@ -160,6 +161,40 @@ Dependencies:
 
 The C runtime is linked statically, so players do not need the Visual C++ Redistributable.
 
+## Mod data
+
+`NEON/` holds the sources of the mod's `.dat` files, in the format of
+[Colossus_Addon_Mod_RCI_Controllers](https://github.com/CAMTeam/Colossus_Addon_Mod_RCI_Controllers), so every change can
+be reviewed with Git. The folders are those of the mod, and each `.dat` is a folder with the same name:
+
+```text
+NEON/<mod folder>/<dat file name>/
+├── Cohort/    exemplar patches, as text (CQZT1###)
+├── Exemplar/  exemplars, as text (EQZT1###)
+├── LTEXT/     texts, UTF-8
+├── UI/        UI files (.ui)
+├── PNG/       images
+└── LUA/       NEON_LUA (….source): the path of the Lua in lua/
+```
+
+Every entry is a file `<name> (0xGROUP-0xINSTANCE)` with a `.TGI` file next to it: Type, Group and Instance, one per
+line. Property names come from [New_Properties.xml-patches](https://github.com/UlisseWolf/New_Properties.xml-patches).
+A text file ends with one line feed that is not part of the text; all other line breaks are game data.
+
+```sh
+python tools/build_dat.py                                         # every .dat, into build/mod/NEON
+python tools/build_dat.py "NEON/0 Core/UI/NEON_UI_Coal_Files"     # one .dat
+python tools/extract_dat.py <mod folder or .dat> <output folder> <new_properties.xml>   # the reverse
+python tools/tests/test_build_dat.py                              # tests
+```
+
+The built files have the same entries as the released ones, byte for byte, but are not compressed. Building needs only
+Python 3.8 or later.
+
+Not in this repository, because they contain lots of other creators: the five `KK_…dat` files of
+`2 Substation/KK_Transformer Lots Small`, which come with the mod. The lot
+`PLOP_2x2_Maxis_Power_Substation_88630077.SC4Lot` is not converted either; `tools/mod/extra/` has a copy of it.
+
 ## Testing
 
 The tests run outside the game. They need Python 3 with [`lupa`](https://pypi.org/project/lupa/) and a C++20
@@ -234,8 +269,9 @@ Dependabot proposes updates of the actions to `master` once a month.
 ```
 src/        DLL sources (director, grid model, rules, enforcement, Lua bindings, log)
 lua/        NEON_LUA (reference), NEON_LUA_DLL_ONLY (shipped) and the DLL bridge
+NEON/       sources of the mod's .dat files (see Mod data)
 tests/      Lua/C++ comparison tests and unit tests
-tools/      exemplar audit, script generators and mod-maintenance scripts
+tools/      .dat build and extraction, exemplar audit, script generators and mod-maintenance scripts
 vendor/     gzcom-dll (git submodule) and sc4-resource-loading-hooks headers
 docs/       detailed notes (README.it.md: full Italian documentation and changelog)
 ```

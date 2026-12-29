@@ -1,0 +1,1 @@
+#math.floor (math.random()*0.10*sc4game.automata.get_source_building_count(hex2dec("BB350160")))#

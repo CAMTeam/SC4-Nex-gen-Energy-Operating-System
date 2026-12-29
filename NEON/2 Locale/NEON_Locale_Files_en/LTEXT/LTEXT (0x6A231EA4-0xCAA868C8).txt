@@ -1,0 +1,1 @@
+#city#'s growth has our infrastructure bursting at the seams, Mayor. We're now clocking demands on our <a href="#link_id#game.window_graph(graph_window_types.POWER)">peak power supply</a> in excess of what we can produce. You've got to do something mayor! Build another power plant maybe, or else we'll be seeing non-stop rolling blackouts.

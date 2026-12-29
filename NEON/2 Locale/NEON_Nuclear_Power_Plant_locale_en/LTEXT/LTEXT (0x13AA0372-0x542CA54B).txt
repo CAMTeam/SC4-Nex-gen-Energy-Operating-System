@@ -1,0 +1,14 @@
+Monthly Cost:    #m:ea54d286#
+
+Power Generated: #d:27812852# MWh/month
+Transmission Capacity Used: #d:E652E51F# kVA
+
+These monstrous facilities produce an enormous, steady stream of Base Load power, enough for a whole region of cities... if you can afford it.
+Created by BurroDiablo
+
+60 years - Size: 28x22 - Bulldoze: #m:099AFACD#
+Provides 800 §, 880 §§, and 320 §§§ Jobs
+Garbage: 600 -- Water: #d:C8ED2D84#
+Average Cost/GWh: §347.48
+
+Plant Type: Large Base Load

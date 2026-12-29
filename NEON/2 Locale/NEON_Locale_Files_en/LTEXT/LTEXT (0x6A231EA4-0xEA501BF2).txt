@@ -1,0 +1,1 @@
+Sunshine -- you can stick out a cup and fill it up in less than a blink. But think bigger -- stick another <a href="#link_id#game.tool_plop_building(building_tool_types.SOLAR_POWER_PLANT)">16 MW Solar Thermal Power Plant</a> in #city# and fill your citizens' offices with lights, their homes with warmth, and your tax base with coins. And tell 'em you did it for the environment.

@@ -1,0 +1,10 @@
+Monthly Cost:    #m:ea54d286#
+
+Able to handle six times the load of the smallest substation, these have a greater impact on Residential and high-tech Industrial demand, as well as a moderately negative effect on nearby Commercial lots, so keep them at least 30 tiles away from any of these areas.
+Created by Simmer2
+
+Lot Size: 2x1 -- Bulldoze: #m:099AFACD#
+Provides 1 § and 2 §§ Jobs
+Garbage: 1 -- Water: #d:C8ED2D84#
+
+Distribution Substation

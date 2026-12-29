@@ -1,0 +1,1 @@
+#grid_logic_var.D_SPECIAL_B_POWER# MWh

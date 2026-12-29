@@ -1,0 +1,1 @@
+#(grid_logic_var.BAT_UNUSED / math.max(grid_logic_var.BATTERY_P_POWER,1)) * 100#% Unused

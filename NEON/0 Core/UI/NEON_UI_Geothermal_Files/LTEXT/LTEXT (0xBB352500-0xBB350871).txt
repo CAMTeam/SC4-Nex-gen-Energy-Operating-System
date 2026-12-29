@@ -1,0 +1,1 @@
+#math.floor(mwh_rating.ID_BB350071 * (1 + (grid_logic_var.DEV_B_POWER / math.max(grid_logic_var.SUP_GEN_B_POWER,1))))#

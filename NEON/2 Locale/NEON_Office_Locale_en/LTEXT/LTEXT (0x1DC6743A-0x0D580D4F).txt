@@ -1,0 +1,11 @@
+Monthly Cost:    §0
+
+Allows the Power Company to locally service their transformers, substations, transmission lines and stations, and power plants, improving grid flexibility.
+Created by Kloudkicker
+
+Lot Size: 3x3 -- Bulldoze: #m:099AFACD#
+Provides 24 §, 15 §§, and 2 §§§ Jobs
+Garbage: 5 -- Water: #d:C8ED2D84#
+Power: #d:27812854#
+
+Maintenance Facility

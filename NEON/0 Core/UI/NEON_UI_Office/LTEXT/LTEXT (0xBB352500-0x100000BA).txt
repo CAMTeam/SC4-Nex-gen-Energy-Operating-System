@@ -1,0 +1,10 @@
+Maximum percentage of Demanded Load that can come from Intermediate sources
+   100% - Minimum Peak Load %
+
+Maximum value that the above cannot exceed:
+Easy Difficulty - 40%
+Medium without Maintenance Facility - 30%
+Medium with Maintenance Facility - 40%
+Hard without Maintenance Facility - 20%
+Hard with Maintenance Facility - 30%
+Hard with Research Facility - 40%

@@ -1,0 +1,1 @@
+#grid_logic_var.GEN_I_POWER - grid_logic_var.ALL_I_POWER# MWh

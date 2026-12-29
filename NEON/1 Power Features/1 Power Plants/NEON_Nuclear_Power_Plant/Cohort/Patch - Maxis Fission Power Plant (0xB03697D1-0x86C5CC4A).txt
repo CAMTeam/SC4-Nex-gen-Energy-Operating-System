@@ -1,0 +1,9 @@
+CQZT1###
+ParentCohort=Key:{0x00000000,0x00000000,0x00000000}
+PropCount=0x00000006
+0x00000020:{"Exemplar Name"}=String:1:{"Patch NEON: Maxis Fission Power Plant"}
+0x0062E78A:{"Exemplar Patch Targets"}=Uint32:2:{0xC8DBCCBA,0x055D65AE}
+0x2A499F85:{"Query exemplar GUID"}=Uint32:0:{0xBB353078}
+0xAA1DD396:{"OccupantGroups"}=Uint32:7:{0x00001004,0x00001400,0x00001403,0x00001928,0xA945A10D,0xBB350078,0x18E64EA5}
+0xCA416AB5:{"Item Description Key"}=Uint32:3:{0x2026960B,0xE747C2E8,0x3FB2C74B}
+0xEA3209F8:{"Conditional Building"}=Bool:0:{True}

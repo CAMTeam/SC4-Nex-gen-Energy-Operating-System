@@ -1,0 +1,10 @@
+Monthly Cost:    #m:ea54d286#
+
+The Industrial series of transformers are massive. The buzzing of power through their coils make Commercial, Residential, and high-tech Industrial areas within 30 tiles nearly worthless.
+Created by Kloudkicker
+
+Lot Size: 1x1 -- Bulldoze: #m:099AFACD#
+Provides no Jobs
+Garbage: 0 -- Water: #d:C8ED2D84#
+
+Transformer

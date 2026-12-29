@@ -88,6 +88,10 @@ Sul file CAM allegato segnala la classe di carico mancante su tutte le 8 central
 - **Tidal e Microwave**: il Lua non ha gruppi vecchi per loro. La DLL conta gli edifici con il gruppo NEON Tidal (0xF0D606AC) o Microwave (0x0CED62DC) e ne riempie conteggi, kVA e MWh.
 - **Rating**: il Lua usava i valori delle tabelle; la DLL usa quelli dell'exemplar (dopo le patch) e ricorre alle tabelle solo se l'exemplar non li ha. Con la versione solo DLL, `neon.export` scrive anche in `kva_rating` / `mwh_rating` i valori medi dei lotti presenti in città, così le schermate mostrano i valori veri del lotto.
 
+## Sorgenti dei file .dat
+
+`NEON/` contiene i sorgenti dei `.dat` della mod, nel formato di Colossus_Addon_Mod_RCI_Controllers: una cartella per ogni `.dat`, un file per ogni voce e accanto il file `.TGI`. `python tools/build_dat.py` li ricostruisce in `build/mod/NEON`; `tools/extract_dat.py` fa il percorso inverso. I KK Transformer Lots, di un altro autore, non sono nel repository; il lotto 88630077 non è convertito (una copia è in `tools/mod/extra/`).
+
 ## Strumenti per i file della mod
 
 `tools/mod/` contiene gli script usati per correggere la Colossus Addon Mod (lettura e scrittura DBPF che lascia identici i file non modificati, controllo dei riferimenti UI → testi, valutazione di ogni espressione `#...#` dei testi contro il Lua con la DLL).

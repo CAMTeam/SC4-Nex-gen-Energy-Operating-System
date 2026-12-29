@@ -1,0 +1,14 @@
+Monthly Cost:    #m:ea54d286#
+
+Power Generated: #d:27812852# MWh/month
+Transmission Capacity Used: #d:E652E51F# kVA
+
+This CCS (Carbon Capture & Storage) plant produces only 40% the pollution of the 15 MW Coal Plant for twice the per megawatt cost and nearly 3 times the power.
+Created by carrot1984
+
+75 years - Size: 8x7 - Bulldoze: #m:099AFACD#
+Provides 70 §, 64 §§, and 13 §§§ Jobs
+Garbage: 650 -- Water: #d:C8ED2D84#
+Average Cost/GWh: §230.28
+
+Plant Type: Large Base Load

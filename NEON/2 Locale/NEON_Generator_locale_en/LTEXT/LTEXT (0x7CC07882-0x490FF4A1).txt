@@ -1,0 +1,13 @@
+Monthly Cost:    #m:ea54d286#
+
+Power Generated: #d:27812852# MWh/month
+
+An array of sixty-four 400-watt photovoltaic panels set on sun tracking mounts. Provides completely clean power. Requires 1 Inverter per 16 panel sets to turn their low-voltage DC into household voltage AC.
+Created by Simmer2
+
+30+ years - Size: 1x1 - Bulldoze: #m:099AFACD#
+Provides no Jobs
+Garbage: 0 -- Water: #d:C8ED2D84#
+Average Cost/GWh: §650.88
+
+Plant Type: Intermediate Generator (Special)

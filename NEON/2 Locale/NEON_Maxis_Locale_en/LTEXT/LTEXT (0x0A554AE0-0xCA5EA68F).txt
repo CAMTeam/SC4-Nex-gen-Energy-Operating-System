@@ -1,0 +1,16 @@
+This power plant is small, clean, and can adjust output to meet Base Load demands, but is not as cheap per megawatt as most other Base Load power plants and requires a large high-tech industry to obtain.
+
+Created by Maxis Corporation
+
+Monthly Cost:    #m:ea54d286#
+Power Generated: #d:27812852# MWh/month
+Transmission Capacity Used: #d:E652E51F# kVA
+Provides 10 §, 23 §§, and 15 §§§ Jobs
+Bulldoze: #m:099AFACD#
+Garbage: 11
+Water: #d:C8ED2D84#
+50 years
+Average Cost/GWh: §695.05
+
+Plant Type: Large Base Load
+Size: 4x4 

@@ -1,0 +1,10 @@
+Monthly Cost:    #m:ea54d286#
+
+Capable of load handling 48 megawatts, and designed to take loads from multiple power plants, just a few of these stations can run a large city.
+Created by Simmer2
+
+Lot Size: 3x6 -- Bulldoze: #m:099AFACD#
+Provides 8 §, 12 §§, and 4 §§§ Jobs
+Garbage: 28 -- Water: #d:C8ED2D84#
+
+Transmission Station

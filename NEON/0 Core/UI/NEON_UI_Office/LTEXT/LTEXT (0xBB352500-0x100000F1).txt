@@ -1,0 +1,3 @@
+Total amount of transmission station capacity in kilovolt-amps used in the city by Imported Power that is not immediately exported
+-or-
+Total amount of transmission station capacity in kilovolt-amps used in the city by Exported Power that does not come from Imported Power
